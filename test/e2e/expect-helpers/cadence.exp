@@ -1,0 +1,51 @@
+#!/usr/bin/env expect -f
+# Cadence-driven smoke: press through all prompts with paced input, log everything.
+set timeout 600
+set nodeBin [lindex $argv 0]
+set script [lindex $argv 1]
+
+set stty_init { rows 45 cols 120 }
+log_user 1
+spawn $nodeBin $script create --name e2e-smoke --dry-run
+sleep 5
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 3
+send "smoke-key-0123456789abcdefghij\r"
+sleep 2
+send "smoke-webhook-0123456789abcdefgh\r"
+sleep 2
+send "pending-product-monthly-0001\r"
+sleep 2
+send "pending-product-yearly-0001\r"
+sleep 2
+send "pending-product-lifetime-0001\r"
+sleep 2
+send "re_smoke_key_0123456789abcdef\r"
+sleep 2
+send "smoke@example.com\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 15
+expect {
+    eof {}
+    timeout { puts "\nTIMED_OUT_STILL_RUNNING"; exit 1 }
+}
+puts "\nDONE_EOF"

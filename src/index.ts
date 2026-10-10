@@ -7,6 +7,7 @@ interface CliArgs {
   resume: boolean
   dryRun: boolean
   seedName?: string
+  answersFile?: string
 }
 
 function parseArgs(argv: string[]): CliArgs {
@@ -20,6 +21,8 @@ function parseArgs(argv: string[]): CliArgs {
       args.dryRun = true
     } else if (arg === '--name' || arg === '-n') {
       args.seedName = argv[++index]
+    } else if (arg === '--answers') {
+      args.answersFile = argv[++index]
     } else if (arg === '--help' || arg === '-h') {
       printHelp()
       process.exit(0)
@@ -59,6 +62,7 @@ async function main(): Promise<void> {
       cwd: process.cwd(),
       seedName: args.seedName,
       dryRun: args.dryRun,
+      answersFile: args.answersFile,
       log: (message) => p.log.step(message),
     })
     p.outro(args.dryRun ? 'Dry-run finished.' : 'All steps finished. See the report above.')

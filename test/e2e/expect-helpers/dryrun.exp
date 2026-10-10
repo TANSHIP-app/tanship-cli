@@ -1,0 +1,125 @@
+#!/usr/bin/env expect -f
+# v3: sync on the first rendered frame of each text prompt (clack marks the
+# active user-input line with the literal inverse-on sequence: ESC [ 7 m),
+# then pace the sends.
+set    timeout   700
+set    stty_init { rows 45 cols 120 }
+log_user 0
+set nodeBin [lindex $argv 0]
+set script  [lindex $argv 1]
+
+# build the literal "ESC [ 7 m" without stray regex brackets
+set INVERSE "\033"
+append INVERSE "\[" 7 m
+
+proc wait_frame {ms} {
+    global INVERSE
+    expect {
+        -exact $INVERSE {}
+        timeout {}
+    }
+    sleep [expr {$ms / 1000.0}]
+}
+
+proc wait_pause {ms} {
+    sleep [expr {$ms / 1000.0}]
+}
+
+spawn $nodeBin $script create --name e2e-smoke --dry-run
+
+# 7 default-answered text prompts: project, directory, worker, d1, bucket, owner, repo
+wait_frame 1500
+send "\r"
+wait_pause 2200
+wait_frame 1500
+send "\r"
+wait_pause 2200
+wait_frame 1500
+send "\r"
+wait_pause 2200
+wait_frame 1500
+send "\r"
+wait_pause 2200
+wait_frame 1500
+send "\r"
+wait_pause 2200
+wait_frame 1800
+send "\r"
+wait_pause 2500
+wait_frame 1500
+send "\r"
+wait_pause 2200
+
+# payment provider select — current choice is creem
+sleep 2
+send "\r"
+wait_pause 2500
+
+# creem: 2 passwords, 3 public ids
+send "smoke-key-0123456789abcdefghij"
+sleep 1
+send "\r"
+wait_pause 2500
+send "smoke-webhook-0123456789abcdefgh"
+sleep 1
+send "\r"
+wait_pause 2500
+
+wait_frame 1500
+send "pending-product-monthly-0001"
+sleep 1
+send "\r"
+wait_pause 2500
+wait_frame 1500
+send "pending-product-yearly-0001"
+sleep 1
+send "\r"
+wait_pause 2500
+wait_frame 1500
+send "pending-product-lifetime-0001"
+sleep 1
+send "\r"
+wait_pause 2500
+
+# RESEND_API_KEY (password)
+sleep 2
+send "re_smoke_key_0123456789abcdef"
+sleep 1
+send "\r"
+wait_pause 2500
+
+# CONTACT_TO_EMAIL (text, no placeholder)
+wait_frame 1800
+send "smoke@example.com"
+sleep 1
+send "\r"
+wait_pause 2500
+
+# RESEND_FROM_EMAIL default
+wait_frame 1500
+send "\r"
+wait_pause 2200
+
+# Google disabled (confirm default false)
+sleep 2
+send "\r"
+wait_pause 2200
+
+# overview confirm
+sleep 2
+send "\r"
+wait_pause 3000
+
+log_user 0
+set seen [expect {
+    -re "Dry-r.u.n complete|Dry-run complete" { set seen got_dr_done }
+    eof { set seen got_eof }
+    timeout { set seen got_timeout }
+}]
+puts "\nRESULT=$seen"
+
+expect {
+    eof { }
+    timeout { puts "HUNG_AFTER_RESULT"; exit 1 }
+}
+puts "SMOKE_DONE"

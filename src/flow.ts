@@ -7,7 +7,7 @@ import { commitAndCreateRepo, ensureGitIdentity, setGitIdentityLocal } from './g
 import { residuePatterns, rewriteProject, scanResidue, TEMPLATE_IDENTITY } from './identity.js'
 import { runD1Migrations } from './migrate.js'
 import { cfEnv, run } from './proc.js'
-import { buildOverview, collectAnswers, confirmProceed } from './prompts.js'
+import { buildOverview, collectAnswers, confirmProceed, type Collected } from './prompts.js'
 import { ensureD1, ensureR2, fetchSubdomain, R2NameTakenGlobally } from './resources.js'
 import { buildReport } from './report.js'
 import { readState, writeState } from './state.js'
@@ -17,6 +17,8 @@ export interface FlowOptions {
   cwd: string
   seedName?: string
   dryRun: boolean
+  /** replayable automation: skip the questionnaire and take answers from a JSON file */
+  answersFile?: string
   log: (message: string) => void
 }
 
@@ -51,7 +53,20 @@ export async function runCreateFlow(options: FlowOptions): Promise<void> {
   }
 
   // ── Step 1: questionnaire + overview + single confirm ─────────────────
-  const collected = await collectAnswers({ ghLogin: ghLoginFallback }, options.seedName)
+  let collected: Collected
+  if (options.answersFile) {
+    const { loadAnswersFile } = await import('./answers.js')
+    const file = loadAnswersFile(options.answersFile)
+    collected = {
+      answers: file.answers,
+      providerInput: file.providerInput,
+      resendApiKey: file.resendApiKey,
+      googleInput: file.googleInput,
+    }
+    log('Answers loaded from file (replayable automation mode).')
+  } else {
+    collected = await collectAnswers({ ghLogin: ghLoginFallback }, options.seedName)
+  }
   log(buildOverview(collected))
   if (!await confirmProceed()) {
     throw new FlowError(STEPS.ANSWERS, 'Declined at the overview. Nothing was created.')

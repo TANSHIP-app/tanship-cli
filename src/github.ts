@@ -90,17 +90,24 @@ export async function commitAndCreateRepo(options: {
     log('Working tree clean — skipping commit.')
   }
 
-  const create = await runner(
-    'gh',
-    ['repo', 'create', `${options.owner}/${options.repo}`, '--private', '--source', '.', '--remote', 'origin', '--push'],
-    { cwd, env },
-  )
-  if (create.code !== 0) {
-    throw new Error(
-      `gh repo create failed (exit ${create.code}):\n${(create.stderr || create.stdout).slice(-1200)}\nIf the repo already exists, remove it or choose another name.`,
+  // resume-safety: if a previous attempt already created the remote + origin,
+  // skip `gh repo create` and just push
+  const existingRemote = await runner('git', ['remote', 'get-url', 'origin'], { cwd, env })
+  if (existingRemote.code === 0) {
+    log(`origin already points at ${existingRemote.stdout.trim()} — skipping gh repo create.`)
+  } else {
+    const create = await runner(
+      'gh',
+      ['repo', 'create', `${options.owner}/${options.repo}`, '--private', '--source', '.', '--remote', 'origin', '--push'],
+      { cwd, env },
     )
+    if (create.code !== 0) {
+      throw new Error(
+        `gh repo create failed (exit ${create.code}):\n${(create.stderr || create.stdout).slice(-1200)}\nIf the repo already exists, remove it or choose another name.`,
+      )
+    }
+    log('Created the private GitHub repository.')
   }
-  log('Created the private GitHub repository.')
 
   const push = await runner('git', ['push', '-u', 'origin', 'main'], { cwd, env })
   if (push.code !== 0) {

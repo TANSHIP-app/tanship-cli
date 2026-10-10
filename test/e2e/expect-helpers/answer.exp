@@ -1,0 +1,79 @@
+#!/usr/bin/env expect -f
+# Drives the interactive CLI in a pseudo-TTY for the dry-run smoke test.
+# Usage: expect answer.exp <node-bin> <script> [-- args...]
+
+set timeout 600
+set nodeBin [lindex $argv 0]
+set script [lindex $argv 1]
+set mode [lindex $argv 2]
+
+log_user 0
+set stty_init { rows 45 cols 120 }
+
+if {$mode ne "--dry-run"} { puts "unsupported mode"; exit 2 }
+
+spawn $nodeBin $script create --name e2e-smoke --dry-run
+
+# helpers: press enter for text prompts, type for password prompts
+proc submit_default {} {
+    send "\r"
+}
+
+# Step 1 prompts
+expect {
+    -re "Project" {}
+    timeout { puts "TIMEOUT waiting for Project name"; exp_continue }
+}
+submit_default
+
+expect -re "Directory"
+submit_default
+expect -re "Worker name"
+submit_default
+expect -re "D1 database name"
+submit_default
+expect -re "R2 bucket name"
+submit_default
+expect -re "GitHub owner"
+submit_default
+expect -re "repository name"
+submit_default
+
+# payment provider select — Enter takes initial 'creem'
+expect -re "Payment provider"
+submit_default
+
+# creem credentials
+expect -re "CREEM_API_KEY"
+send "smoke-test-key-0123456789abcdefghij\r"
+expect -re "CREEM_WEBHOOK_SECRET"
+send "smoke-test-webhook-0123456789abcdefgh\r"
+expect -re "CREEM_PRODUCT_PRO_MONTHLY_ID"
+send "pending-product-monthly-0001\r"
+expect -re "CREEM_PRODUCT_PRO_YEARLY_ID"
+send "pending-product-yearly-0001\r"
+expect -re "CREEM_PRODUCT_LIFETIME_ID"
+send "pending-product-lifetime-0001\r"
+
+expect -re "RESEND_API_KEY"
+send "re_smoke_test_key_0123456789abcdef\r"
+expect -re "CONTACT_TO_EMAIL"
+send "smoke@example.com\r"
+expect -re "RESEND_FROM_EMAIL"
+submit_default
+expect -re "Enable Google sign-in"
+submit_default
+
+# overview + confirm
+expect -re "Create everything above now"
+submit_default
+
+expect {
+    -re "Dry-run complete" {}
+    timeout { puts "TIMEOUT waiting for dry-run completion"; exit 11 }
+}
+
+expect {
+    eof { puts "SMOKE_OK" }
+    timeout { puts "TIMEOUT at exit"; exit 12 }
+}

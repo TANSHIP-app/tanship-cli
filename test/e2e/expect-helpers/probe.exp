@@ -1,0 +1,26 @@
+#!/usr/bin/env expect -f
+set timeout 40
+spawn node /Volumes/workspace/1-MyProject/tanship-cli/dist/index.js create --name probe-tee --dry-run
+sleep 3
+send "probeabc"
+sleep 1
+send "\r"
+sleep 1
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 2
+send "\r"
+sleep 5
+expect {
+    eof { puts "\nEOF_REACHED" }
+    timeout { puts "\nSTILL_ALIVE" }
+}

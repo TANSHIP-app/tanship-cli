@@ -50,7 +50,15 @@ async function askText(options: {
   defaultValue?: string
   validate?: (value: string | undefined) => string | undefined
 }): Promise<string> {
-  const value = await ask(p.text(options))
+  const base = options.validate
+  const validate = (value: string | undefined): string | undefined => {
+    // clack applies defaultValue on empty submit at finalize time; the raw
+    // value seen by validate is still ''/undefined. When a default exists,
+    // accept the empty submit and let clack substitute the default.
+    if ((value === undefined || value.trim() === '') && base && options.defaultValue) return undefined
+    return base ? base(value) : undefined
+  }
+  const value = await ask(p.text({ ...options, validate }))
   return value.trim()
 }
 
