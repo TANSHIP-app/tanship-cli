@@ -161,11 +161,7 @@ export async function collectAnswers(services: CollectServices, seed?: string): 
 
   const contactToEmail = await askText({
     message: 'CONTACT_TO_EMAIL — where contact-form notifications go',
-    validate: (value) => {
-      const missing = required(value)
-      if (missing) return missing
-      return /\S+@\S+\.\S+/.test(value!) ? undefined : 'Enter a valid email address.'
-    },
+    validate: lineValidator('email'),
   })
 
   const resendFromEmail = (await askText({

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import { PROVIDERS, assertNotBanned } from './envfile.js'
 import { TEMPLATE_IDENTITY } from './identity-core.js'
-import { isValidCliName, isValidEmail, isValidGhOwner, validateNameField } from './names.js'
+import { validateNameField } from './names.js'
 import type { Answers, Provider } from './types.js'
 
 export interface AnswersFile {
@@ -11,9 +11,6 @@ export interface AnswersFile {
   resendApiKey: string
   googleInput: { GOOGLE_CLIENT_ID?: string; GOOGLE_CLIENT_SECRET?: string }
 }
-
-const validName = isValidCliName
-const validEmail = isValidEmail
 
 const REQUIRED_ANSWER_KEYS: Array<keyof Answers> = [
   'projectName', 'dirName', 'workerName', 'dbName', 'bucketName',
@@ -47,13 +44,7 @@ export function loadAnswersFile(path: string): AnswersFile {
       errors.push('answers.provider must be creem | stripe | paypal')
     }
     if (typeof answers.googleEnabled !== 'boolean') errors.push('answers.googleEnabled must be boolean')
-    for (const key of ['projectName', 'workerName', 'dbName', 'dirName'] as const) {
-      if (typeof answers[key] === 'string' && !validName(answers[key] as string)) errors.push(`answers.${key} must be lowercase a-z 0-9 hyphens (no leading/trailing dash, ≤63 chars)`)
-    }
-    if (typeof answers.bucketName === 'string' && !validName(answers.bucketName as string)) errors.push('answers.bucketName must be lowercase a-z 0-9 hyphens (no leading/trailing dash, 3–63 chars)')
-    if (typeof answers.repoName === 'string' && !validName(answers.repoName as string)) errors.push('answers.repoName must be lowercase a-z 0-9 hyphens (no leading/trailing dash, ≤63 chars)')
-    if (typeof answers.ghOwner === 'string' && !isValidGhOwner(answers.ghOwner as string)) errors.push('answers.ghOwner must be a valid GitHub user/org handle (≤39 chars, no leading/trailing dash)')
-    if (typeof answers.contactToEmail === 'string' && !validEmail(answers.contactToEmail as string)) errors.push('answers.contactToEmail must be an email')
+    if (typeof answers.contactToEmail === "string" && answers.contactToEmail.trim() !== "" && !/\S+@\S+\.\S+/.test(answers.contactToEmail)) errors.push("answers.contactToEmail must be an email")
   }
 
   if (typeof file.resendApiKey !== 'string' || file.resendApiKey.trim() === '') errors.push('resendApiKey is missing')

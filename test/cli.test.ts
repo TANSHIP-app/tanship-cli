@@ -2,6 +2,21 @@ import { describe, expect, it } from 'vitest'
 
 import { parseCliArgs, toFlowArgs, validateCliArgs } from '../src/cli.js'
 
+describe('cli args — unknown flags are surfaced, never swallowed', () => {
+  it('collects unrecognized flags as `unknown` (typo --dryrun must not become a real run)', () => {
+    const args = parseCliArgs(['create', '--dryrun', '--name', 'acme', 'stray-word'])
+    expect(args.unknown).toEqual(['--dryrun', 'stray-word'])
+    // the intended dry-run did NOT engage — the run would be a real one, so the index must warn
+    expect(args.dryRun).toBe(false)
+  })
+
+  it('keeps known flags free of unknown noise', () => {
+    const args = parseCliArgs(['create', '--dry-run', '--answers', '/tmp/x.json'])
+    expect(args.unknown).toEqual([])
+    expect(args.dryRun).toBe(true)
+  })
+})
+
 describe('cli args — the combination gate', () => {
   it('rejects --resume together with --dry-run (resume touches real resources)', () => {
     const args = parseCliArgs(['create', '--resume', '--dry-run'])

@@ -30,6 +30,12 @@ async function main(): Promise<void> {
     return
   }
   const args = parseCliArgs(argv)
+  if (args.unknown.length > 0) {
+    // safety: a typo like --dryrun must never silently become a real run
+    for (const flag of args.unknown) {
+      p.log.warn(`Unknown argument ignored: ${flag} — run with --help for the accepted flags.`)
+    }
+  }
   const argError = validateCliArgs(args)
   if (argError) {
     p.log.error(argError)
