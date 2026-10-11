@@ -99,7 +99,7 @@ describe('runD1Migrations — the command that never exits on its own', () => {
     await runD1Migrations({ ...BASE, mode: 'local', spawnImpl: spawn, markerQuietMs: 20 })
 
     expect(calls[0]?.command).toBe('pnpm')
-    expect(calls[0]?.args).toEqual(['exec', 'cf', 'd1', 'migrations', 'apply', 'db-id', '--remote', '--dir', 'migrations'])
+    expect(calls[0]?.args).toEqual(['exec', 'cf', 'd1', 'migrations', 'apply', 'db-id'])
     expect(calls[1]?.args).toEqual(['exec', 'cf', 'd1', 'migrations', 'apply', 'db-id', '--local', '--persist-to', '.cloudflare/state'])
     expect(calls[0]?.env?.CLOUDFLARE_API_TOKEN).toBe('tok')
     expect(calls[0]?.env?.CLOUDFLARE_ACCOUNT_ID).toBe('acc')

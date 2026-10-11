@@ -82,10 +82,13 @@ export function looksComplete(strippedOutput: string): boolean {
   }
 }
 
+/** Matches the template's own scripts: remote = NO extra args (cf's `apply`
+ * without --local already runs remote); local adds --local --persist-to. The
+ * plan draft's `--remote --dir migrations` is not a real cf beta.13 CLI
+ * surface (verified live in E2E round 1: "Unknown argument: remote"). */
 export function migrationArgs(dbId: string, mode: 'local' | 'remote'): string[] {
   const args = ['exec', 'cf', 'd1', 'migrations', 'apply', dbId]
   if (mode === 'local') args.push('--local', '--persist-to', '.cloudflare/state')
-  else args.push('--remote', '--dir', 'migrations')
   return args
 }
 
