@@ -63,7 +63,7 @@ hUwJ2fOL8ZSbkUitEpMJ7Q==>test-analytics-key
 ### ② Google 认证真正可选化(模板一致性 bug)
 
 - `scripts/cloudflare-env.mjs`:`GOOGLE_CLIENT_ID` 加入 `REQUIRED_PUBLIC_ENV_NAMES` 排除表;`GOOGLE_CLIENT_SECRET` 从必填 secrets 豁免(三个核心 secret 的 ≥32/互异校验保留);加**配对校验**:只填一边 = 报错;
-- 待实测:空字符串 secret(`GOOGLE_CLIENT_SECRET=""`)进 secrets 文件是否被 cf 接受——若被拒,空项整个省略不写;
+- 已静态追证(cf 1.0.0-beta.13):客户端解析允许空字符串(仅过滤 null);**但**全 11 个 `bindings.secret()` 都编入 `secrets.required`——required 名字缺席 = 新 Worker 首部署硬失败("required secrets have not been set"),老 Worker 走继承也过不去(API 10057)。若空值真被服务端拒,**绝不能省略该行**——改写为非空占位(如 `GOOGLE_CLIENT_SECRET="disabled"`,运行时因 CLIENT_ID 为空仍关闭 Google,无副作用);服务端收不收空值 = E2E 第一轮(新 Worker + Google 留空)天然实测,首轮盯此点;
 - `src/tests/cloudflare-env-sync.test.ts` 补两个用例:全空通过 / 单边报错;`.env.example` 注释已是 optional,不动;
 - **契约定型,必须在 CLI E2E 之前落地。**
 
@@ -137,6 +137,7 @@ hUwJ2fOL8ZSbkUitEpMJ7Q==>test-analytics-key
 ### Step 7 迁移(⚠️ cf 迁移命令完成后**进程不退出**——已实测,beta.13/14 同,连"无迁移可跑"也挂)
 - **用异步 spawn**:监听完成标记(JSON 数组收尾 / `No migrations to apply`)+ 完成后主动 SIGTERM;**禁用 `--quiet`**(它把完成输出也吞掉);`--local` 与 `--remote` 同防;
 - 顺序:`--local`(`--persist-to .cloudflare/state`)→ `--remote --dir migrations`(**先于首次部署**);
+  - **⚡ E2E 实测修正(2026-10-11):cf beta.13 无 `--remote`/`--dir` 参数面**(报 `Unknown argument: remote`,cli 仓库 test/e2e/e2e-round1-resume.log:81)——真实命令与模板 `db:migrate:remote` 一致:`cf d1 migrations apply <id>`(裸前进即远程);CLI 已按此对齐;
 - 前提:Step 5 已改掉 `package.json` 的 D1 id。
 
 ### Step 8 部署
@@ -184,7 +185,7 @@ hUwJ2fOL8ZSbkUitEpMJ7Q==>test-analytics-key
 | ~~npm 名占用~~ | ✅ 结案:`tanship-cli` 可注册;开工先发 0.0.1 |
 | ~~fresh clone 下 cf 是否读项目配置~~ | ✅ 结案:**读**,缺 vars.json 即挂 → Step 3 占位 `{}` |
 | `cf d1 migrations apply` 完成后不退出 | 异步 spawn + 完成标记 + SIGTERM;不要 --quiet |
-| 空字符串 secrets file 是否被 cf 接受(Google 可选化) | 模板侧 ② 内实测;被拒则空项省略 |
+| 空字符串 secrets file 是否被 cf 接受(Google 可选化) | 客户端允许;服务端未实测 → E2E 第一轮天然实测;**万一被拒:补非空占位(disabled),绝不省略行**(required 缺席 = 部署硬失败) |
 | R2 桶名全局唯一 | 双分支:本账号复用 / 被占强制改名 |
 | 残留扫描误伤依赖名 | 模式精确(禁裸 `pang3fan`);表内全部必改 |
 | 模板契约将来变化 | 契约点 + 身份面全景表(§3 Step 5)对账 |
