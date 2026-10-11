@@ -305,8 +305,22 @@ async function runPipeline(ctx: PipelineCtx): Promise<void> {
   // Step 8: first production deploy + origin health poll
   if (state.step <= STEPS.DEPLOY) {
     const cfEnvValues = ensureEnv()
+    // The template's loadDeploymentEnv lets .env values fully override
+    // process.env — an empty CLOUDFLARE_API_TOKEN line would silently shadow
+    // the terminal token (E2E round 1 live catch). Backfill before deploying
+    // so future terminals can `pnpm deploy:production` straightaway.
+    const envPath = join(projectDir, '.env')
+    const envContent = readFileSync(envPath, 'utf8')
+    if (!/^CLOUDFLARE_API_TOKEN=.+\S/m.test(envContent)) {
+      writeFileSync(envPath, renderEnv(envContent, { CLOUDFLARE_API_TOKEN: cfEnvValues.CLOUDFLARE_API_TOKEN! }), 'utf8')
+      log('Backfilled CLOUDFLARE_API_TOKEN into .env (deploy guard).')
+    }
     log('Running the first production deployment…')
-    await firstProductionDeploy({ projectDir, env: cfEnvValues })
+    await firstProductionDeploy({
+      projectDir,
+      env: cfEnvValues,
+      log: (chunk) => process.stdout.write(chunk.text),
+    })
     log('Deploy finished; verifying the origin…')
     await pollOrigin({ origin: state.createdResources.origin!, log })
     state.step = STEPS.GITHUB
