@@ -1,0 +1,1113 @@
+spawn node /Volumes/workspace/1-MyProject/tanship-cli/dist/index.js create --resume --resume-dir . --answers /tmp/tanship-e2e-r1/e2e-r1-answers.json
+[90m┌[39m  tanship — bootstrap a TANSHIP project
+[90m│[39m
+[32m◇[39m  Resuming at step 8 (deploy) for project /private/tmp/tanship-e2e-r1/e2e-a1-1010
+[90m│[39m
+[32m◇[39m  Backfilled CLOUDFLARE_API_TOKEN into .env (deploy guard).
+[90m│[39m
+[32m◇[39m  Running the first production deployment…
+$ node scripts/deploy-production.mjs
+Deployment preflight passed.
+Cloudflare environment sync dry-run: 27 public variables, 11 secrets, 3 local-only variables.
+cloudflare.vars.json is already synchronized.
+$ pnpm og:generate && pnpm og:check && pnpm fonts:check && node scripts/build-cloudflare.mjs
+$ node scripts/generate-open-graph.mjs
+Generated static Open Graph images.
+$ node scripts/check-open-graph.mjs
+Static Open Graph check passed (52 images).
+$ node scripts/generate-font-faces.mjs --check
+Font face check passed (30 families, 60 faces).
+vite v8.1.3 building client environment for production...
+[2Ktransforming...✓ 4693 modules transformed.
+rendering chunks...
+computing gzip size...
+.cloudflare/output/v0/workers/default/assets/assets/oxanium-latin-ext-wght-normal-C7ptlTmX.woff2                    7.82 kB
+.cloudflare/output/v0/workers/default/assets/assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2                   10.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/sometype-mono-latin-ext-wght-normal-DmpdmRO1.woff2             10.77 kB
+.cloudflare/output/v0/workers/default/assets/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2           11.14 kB
+.cloudflare/output/v0/workers/default/assets/assets/fira-code-latin-ext-wght-normal-Dvfvaomy.woff2                 13.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/oxanium-latin-wght-normal-BwpvAp5U.woff2                       14.04 kB
+.cloudflare/output/v0/workers/default/assets/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2                14.69 kB
+.cloudflare/output/v0/workers/default/assets/assets/outfit-latin-ext-wght-normal-DdQaqQDo.woff2                    14.80 kB
+.cloudflare/output/v0/workers/default/assets/assets/azeret-mono-latin-ext-wght-normal-CaAVEd4C.woff2               14.84 kB
+.cloudflare/output/v0/workers/default/assets/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2                   15.12 kB
+.cloudflare/output/v0/workers/default/assets/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2            15.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/martian-mono-latin-ext-wght-normal-DlL6xMw5.woff2              15.90 kB
+.cloudflare/output/v0/workers/default/assets/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2                     16.51 kB
+.cloudflare/output/v0/workers/default/assets/assets/sometype-mono-latin-wght-normal-CJRe4Bmt.woff2                 16.64 kB
+.cloudflare/output/v0/workers/default/assets/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2                   18.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/public-sans-latin-ext-wght-normal-MQgHevqp.woff2               18.47 kB
+.cloudflare/output/v0/workers/default/assets/assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2             18.94 kB
+.cloudflare/output/v0/workers/default/assets/assets/lora-latin-ext-wght-normal-C2Wlntb9.woff2                      20.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2                       20.15 kB
+.cloudflare/output/v0/workers/default/assets/assets/roboto-slab-latin-ext-wght-normal-DFXT9gkm.woff2               21.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/source-code-pro-latin-wght-normal-BP8Zz55n.woff2               22.04 kB
+.cloudflare/output/v0/workers/default/assets/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2                 22.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/roboto-mono-latin-ext-wght-normal-QAYlOegK.woff2               22.91 kB
+.cloudflare/output/v0/workers/default/assets/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2                    23.12 kB
+.cloudflare/output/v0/workers/default/assets/assets/martian-mono-latin-wght-normal-5W32yIyr.woff2                  23.55 kB
+.cloudflare/output/v0/workers/default/assets/assets/manrope-latin-wght-normal-DHIcAJRg.woff2                       24.83 kB
+.cloudflare/output/v0/workers/default/assets/assets/azeret-mono-latin-wght-normal-BhHwRSCm.woff2                   26.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/public-sans-latin-wght-normal-DdeTHZLK.woff2                   26.83 kB
+.cloudflare/output/v0/workers/default/assets/assets/nunito-sans-latin-ext-wght-normal-DMEAsnHD.woff2               27.90 kB
+.cloudflare/output/v0/workers/default/assets/assets/source-sans-3-latin-wght-normal-BqRLTx4X.woff2                 28.74 kB
+.cloudflare/output/v0/workers/default/assets/assets/roboto-latin-ext-wght-normal-DYIxWhlt.woff2                    29.39 kB
+.cloudflare/output/v0/workers/default/assets/assets/geist-latin-wght-normal-BgDaEnEv.woff2                         29.40 kB
+.cloudflare/output/v0/workers/default/assets/assets/reddit-mono-latin-ext-wght-normal-DCLCrQhA.woff2               29.72 kB
+.cloudflare/output/v0/workers/default/assets/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2               30.09 kB
+.cloudflare/output/v0/workers/default/assets/assets/reddit-mono-latin-wght-normal-BvKtqVOO.woff2                   30.49 kB
+.cloudflare/output/v0/workers/default/assets/assets/ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2             30.96 kB
+.cloudflare/output/v0/workers/default/assets/assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2                   31.07 kB
+.cloudflare/output/v0/workers/default/assets/assets/raleway-latin-ext-wght-normal-CwtNDoQR.woff2                   31.48 kB
+.cloudflare/output/v0/workers/default/assets/assets/noto-sans-mono-latin-wght-normal-BOJxtwUa.woff2                32.10 kB
+.cloudflare/output/v0/workers/default/assets/assets/outfit-latin-wght-normal-Bc-8i84L.woff2                        32.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/roboto-mono-latin-wght-normal-CZtBPCCa.woff2                   32.79 kB
+.cloudflare/output/v0/workers/default/assets/assets/source-code-pro-latin-ext-wght-normal-0UZNSh4u.woff2           33.56 kB
+.cloudflare/output/v0/workers/default/assets/assets/roboto-slab-latin-wght-normal-NGSZfXMW.woff2                   34.23 kB
+.cloudflare/output/v0/workers/default/assets/assets/noto-sans-latin-wght-normal-BYSzYMf3.woff2                     35.82 kB
+.cloudflare/output/v0/workers/default/assets/assets/fira-code-latin-wght-normal-CHoedHDv.woff2                     36.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/noto-serif-latin-wght-normal-DKWgU5qY.woff2                    36.75 kB
+.cloudflare/output/v0/workers/default/assets/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2                       36.93 kB
+.cloudflare/output/v0/workers/default/assets/assets/lora-latin-wght-normal-BiLcIKcI.woff2                          37.78 kB
+.cloudflare/output/v0/workers/default/assets/assets/montserrat-latin-wght-normal-l_AIctKy.woff2                    37.95 kB
+.cloudflare/output/v0/workers/default/assets/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2                40.40 kB
+.cloudflare/output/v0/workers/default/assets/assets/roboto-latin-wght-normal-ccAYIvAh.woff2                        43.13 kB
+.cloudflare/output/v0/workers/default/assets/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2                 45.71 kB
+.cloudflare/output/v0/workers/default/assets/assets/raleway-latin-wght-normal-CSF1BaNN.woff2                       48.26 kB
+.cloudflare/output/v0/workers/default/assets/assets/source-sans-3-latin-ext-wght-normal-C8iNium2.woff2             60.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/montserrat-latin-ext-wght-normal-BsZE-iaG.woff2                70.68 kB
+.cloudflare/output/v0/workers/default/assets/assets/Inter-latin-BwkfbSeq-BwkfbSeq.woff2                            72.92 kB
+.cloudflare/output/v0/workers/default/assets/assets/merriweather-latin-ext-wght-normal-BZx4mOJf.woff2              74.96 kB
+.cloudflare/output/v0/workers/default/assets/assets/BricolageGrotesque-Bold-BIJrwikb-BIJrwikb.ttf                  82.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/merriweather-latin-wght-normal-BovdrKvB.woff2                  97.54 kB
+.cloudflare/output/v0/workers/default/assets/assets/noto-sans-mono-latin-ext-wght-normal-Co5HW6fV.woff2           159.04 kB
+.cloudflare/output/v0/workers/default/assets/assets/noto-sans-latin-ext-wght-normal-W1qJv59z.woff2                167.96 kB
+.cloudflare/output/v0/workers/default/assets/assets/noto-serif-latin-ext-wght-normal-NX2Olof3.woff2               186.55 kB
+.cloudflare/output/v0/workers/default/assets/assets/routes-BsP22Mo3.css                                             0.33 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/styles-D1BROO9u.css                                           281.53 kB │ gzip:  41.45 kB
+.cloudflare/output/v0/workers/default/assets/assets/root-DLTE-HSj.js                                                0.03 kB │ gzip:   0.05 kB
+.cloudflare/output/v0/workers/default/assets/assets/invariant-DEEwAagU.js                                           0.06 kB │ gzip:   0.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-C2J943E6.js                                                0.06 kB │ gzip:   0.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/A767CXXU-D112plhC.js                                            0.07 kB │ gzip:   0.07 kB
+.cloudflare/output/v0/workers/default/assets/assets/get-initials-BjmAljTh.js                                        0.09 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/assets/assets/theme-customizer-BhavPs3o.js                                    0.09 kB │ gzip:   0.10 kB
+.cloudflare/output/v0/workers/default/assets/assets/check-BBBDgYJf.js                                               0.11 kB │ gzip:   0.13 kB
+.cloudflare/output/v0/workers/default/assets/assets/chevron-down-DjSvL_kl.js                                        0.11 kB │ gzip:   0.13 kB
+.cloudflare/output/v0/workers/default/assets/assets/not-found-i5RsCZif.js                                           0.11 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/assets/assets/chevron-left-CsWVfEDO.js                                        0.12 kB │ gzip:   0.13 kB
+.cloudflare/output/v0/workers/default/assets/assets/chevron-right-C1tpTc76.js                                       0.12 kB │ gzip:   0.13 kB
+.cloudflare/output/v0/workers/default/assets/assets/isToday-bNKt7rSU.js                                             0.12 kB │ gzip:   0.12 kB
+.cloudflare/output/v0/workers/default/assets/assets/plus-DqQpumVG.js                                                0.14 kB │ gzip:   0.14 kB
+.cloudflare/output/v0/workers/default/assets/assets/arrow-up-Jg4iQX4n.js                                            0.15 kB │ gzip:   0.15 kB
+.cloudflare/output/v0/workers/default/assets/assets/clock-CSwCXHrH.js                                               0.15 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/search-D_rfzCv7.js                                              0.16 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/trending-up-DYpGDD8z.js                                         0.16 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/trending-down-BvCzfINM.js                                       0.16 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/matchContext-TpPmCRW2.js                                        0.17 kB │ gzip:   0.14 kB
+.cloudflare/output/v0/workers/default/assets/assets/panel-left-B4qfLvQN.js                                          0.17 kB │ gzip:   0.17 kB
+.cloudflare/output/v0/workers/default/assets/assets/menu-msyG3O2S.js                                                0.17 kB │ gzip:   0.14 kB
+.cloudflare/output/v0/workers/default/assets/assets/reveal-BYlEDmPB.js                                              0.19 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/credit-card-D2Hvdfki.js                                         0.19 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/mail-syvqUr5c.js                                                0.20 kB │ gzip:   0.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-C1SMdzL2.js                                                0.20 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/type-CUcgc1-M.js                                                0.21 kB │ gzip:   0.17 kB
+.cloudflare/output/v0/workers/default/assets/assets/ellipsis-BFUm33Ip.js                                            0.21 kB │ gzip:   0.15 kB
+.cloudflare/output/v0/workers/default/assets/assets/upload-BPP1KdM3.js                                              0.22 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/download-SU7vcN-Z.js                                            0.22 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/ellipsis-vertical-DA3jqb6m.js                                   0.22 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/mic-fo_x8tqa.js                                                 0.22 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/copy-BJKWPEpE.js                                                0.22 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/globe-CJik57mD.js                                               0.23 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/database-TewjytD4.js                                            0.23 kB │ gzip:   0.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/chart-column-BSJDxdEI.js                                        0.24 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/skeleton-BbWYExOF.js                                            0.24 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/eye-BZ5pv_D4.js                                                 0.24 kB │ gzip:   0.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/calendar-B7HB4lnG.js                                            0.24 kB │ gzip:   0.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/map-pin-BMQr3mYG.js                                             0.24 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/zap-Db9kE9HQ.js                                                 0.25 kB │ gzip:   0.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/public-page-typography-BC-ibpgt.js                              0.25 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/image-BHA4ubhm.js                                               0.25 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/pencil-Dbw2dNDx.js                                              0.26 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/book-open-BdrRe0rj.js                                           0.26 kB │ gzip:   0.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/braces-Cto0Jxm2.js                                              0.26 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/bell-CT2JubRl.js                                                0.28 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/shopping-cart-erRZwKKx.js                                       0.28 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-CWRmQsgc.js                                                0.28 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/use-global-theme-config-Ri6Al4Mg.js                             0.28 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/cancel-CshB77_B.js                                              0.29 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/users-BVw-YB7A.js                                               0.29 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/_-DUi-Zcnu.js                                                   0.30 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/password-policy-DA2sOHGB.js                                     0.30 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/refresh-cw-Cq18rITm.js                                          0.31 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/success-Y_MlNEi5.js                                             0.31 kB │ gzip:   0.24 kB
+.cloudflare/output/v0/workers/default/assets/assets/trash-2-DTWc_GWk.js                                             0.31 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/guides-Vg2X6gek.js                                              0.32 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/file-text-CcYntNg4.js                                           0.32 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/crown-DOuyhUvG.js                                               0.35 kB │ gzip:   0.25 kB
+.cloudflare/output/v0/workers/default/assets/assets/locales-C0fqHbv1.js                                             0.36 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/assets/assets/collapsible-CUTH0GVY.js                                         0.36 kB │ gzip:   0.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/clsx-CjueKrWZ.js                                                0.36 kB │ gzip:   0.23 kB
+.cloudflare/output/v0/workers/default/assets/assets/session-Dno1Xi6F.js                                             0.38 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/redirect-DmtLUW0N.js                                            0.38 kB │ gzip:   0.25 kB
+.cloudflare/output/v0/workers/default/assets/assets/blog-BuqZgdiA.js                                                0.40 kB │ gzip:   0.26 kB
+.cloudflare/output/v0/workers/default/assets/assets/qss-JC7fkHHg.js                                                 0.40 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/app-link-AsFAtQjW.js                                            0.40 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/email-stwntzOy.js                                               0.41 kB │ gzip:   0.26 kB
+.cloudflare/output/v0/workers/default/assets/assets/components-ImTjXuIK.js                                          0.42 kB │ gzip:   0.26 kB
+.cloudflare/output/v0/workers/default/assets/assets/quick-start-C0k8bETp.js                                         0.42 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/payment-mtYrkUA1.js                                             0.42 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/forms-CPYkXBiB.js                                               0.42 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/ai-7LbjZAJ_.js                                                  0.43 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/changelog-B8icxxOk.js                                           0.43 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/animation-BrwLyyRd.js                                           0.43 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/layout-customizer-CB12IFw9.js                                   0.43 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/database-tdfZM-Mt.js                                            0.43 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/ci-cd-Ccmw_hiG.js                                               0.43 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/navigation-C3KbpvzN.js                                          0.44 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/contact-BaSNwfKC.js                                             0.44 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/app-primitives-CZTv8uOj.js                                      0.44 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/theme-customizer-lIz-yBh0.js                                    0.44 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/formatting-linting-DgUrFKDX.js                                  0.44 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/project-structure-CeBWh9fq.js                                   0.45 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/typescript-D3dsZilU.js                                          0.45 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/typography-CCAFgbs1.js                                          0.45 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/configuration-DfynR9nH.js                                       0.45 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/newsletter-B8f8FkhO.js                                          0.45 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/creem-CelnZo8q.js                                               0.45 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/authentication-D2lA2wNH.js                                      0.45 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/pages-routing-DAD69CPg.js                                       0.45 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/getting-started-BSsFypzi.js                                     0.46 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/paypal-B2fq-t6B.js                                              0.46 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/stripe-WiqG8Cms.js                                              0.46 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/star-DLrT4vNt.js                                                0.46 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/seo-BkzDwtOM.js                                                 0.46 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/deployment-BTE2Cuem.js                                          0.46 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/contact-form-DVQIvkha.js                                        0.46 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/loading-spinner-C61yGe18.js                                     0.47 kB │ gzip:   0.33 kB
+.cloudflare/output/v0/workers/default/assets/assets/mdx-authoring-BUL6CUPP.js                                       0.47 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/updating-CmxLD1lZ.js                                            0.47 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/internationalization-XXBAIDxO.js                                0.48 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/palette-BPpGVZz9.js                                             0.50 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/environment-variables-DF72oq-K.js                               0.50 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/card-decorator-BvM5Yknp.js                                      0.58 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-BOiUy1Vl.js                                                0.58 kB │ gzip:   0.37 kB
+.cloudflare/output/v0/workers/default/assets/assets/google-auth-icon-BsQ0Hr1Y.js                                    0.58 kB │ gzip:   0.41 kB
+.cloudflare/output/v0/workers/default/assets/assets/twitter-C5X7DeIZ.js                                             0.59 kB │ gzip:   0.38 kB
+.cloudflare/output/v0/workers/default/assets/assets/testing-CpCW_E9-.js                                             0.59 kB │ gzip:   0.35 kB
+.cloudflare/output/v0/workers/default/assets/assets/logo-AbA7Yx6K.js                                                0.61 kB │ gzip:   0.35 kB
+.cloudflare/output/v0/workers/default/assets/assets/useMatch-D5gFgKdY.js                                            0.64 kB │ gzip:   0.40 kB
+.cloudflare/output/v0/workers/default/assets/assets/3SOQGNRR-CFmVgpt0.js                                            0.66 kB │ gzip:   0.40 kB
+.cloudflare/output/v0/workers/default/assets/assets/textarea-N8tjFwpp.js                                            0.70 kB │ gzip:   0.43 kB
+.cloudflare/output/v0/workers/default/assets/assets/label-DukyIftN.js                                               0.74 kB │ gzip:   0.46 kB
+.cloudflare/output/v0/workers/default/assets/assets/input-tMTOobiQ.js                                               0.89 kB │ gzip:   0.48 kB
+.cloudflare/output/v0/workers/default/assets/assets/auth-error-B1WQJ5-c.js                                          0.95 kB │ gzip:   0.49 kB
+.cloudflare/output/v0/workers/default/assets/assets/landing-page-typography-Bl07GQ_H.js                             0.99 kB │ gzip:   0.44 kB
+.cloudflare/output/v0/workers/default/assets/assets/_auth-BzDNMl0m.js                                               1.11 kB │ gzip:   0.61 kB
+.cloudflare/output/v0/workers/default/assets/assets/check-email-1y-X6e7Z.js                                         1.11 kB │ gzip:   0.52 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.settings.layout-B91U_faD.js                           1.21 kB │ gzip:   0.56 kB
+.cloudflare/output/v0/workers/default/assets/assets/use-current-user-BoQ1ZpX_.js                                    1.22 kB │ gzip:   0.71 kB
+.cloudflare/output/v0/workers/default/assets/assets/search-dialog-BP80BXEZ.js                                       1.24 kB │ gzip:   0.63 kB
+.cloudflare/output/v0/workers/default/assets/assets/newsletter-page-card-BBjB0BiN.js                                1.24 kB │ gzip:   0.62 kB
+.cloudflare/output/v0/workers/default/assets/assets/jsx-runtime-CZcjcDnw.js                                         1.25 kB │ gzip:   0.69 kB
+.cloudflare/output/v0/workers/default/assets/assets/preload-helper-CZgWQFsJ.js                                      1.25 kB │ gzip:   0.70 kB
+.cloudflare/output/v0/workers/default/assets/assets/card-Bkobnz47.js                                                1.31 kB │ gzip:   0.50 kB
+.cloudflare/output/v0/workers/default/assets/assets/table-osQpjZWE.js                                               1.32 kB │ gzip:   0.52 kB
+.cloudflare/output/v0/workers/default/assets/assets/color-picker-BX2y3Oe6.js                                        1.36 kB │ gzip:   0.72 kB
+.cloudflare/output/v0/workers/default/assets/assets/badge-ISmviQmq.js                                               1.37 kB │ gzip:   0.65 kB
+.cloudflare/output/v0/workers/default/assets/assets/blog-card-jP-e7PWU.js                                           1.54 kB │ gzip:   0.72 kB
+.cloudflare/output/v0/workers/default/assets/assets/use-circular-transition-ctIcZq2i.js                             1.57 kB │ gzip:   0.81 kB
+.cloudflare/output/v0/workers/default/assets/assets/hero-showcase-DanTOoXm.js                                       1.65 kB │ gzip:   0.90 kB
+.cloudflare/output/v0/workers/default/assets/assets/chrome-BYiryJ78.js                                              1.68 kB │ gzip:   0.87 kB
+.cloudflare/output/v0/workers/default/assets/assets/theme-random-D0DndkFH.js                                        1.72 kB │ gzip:   0.71 kB
+.cloudflare/output/v0/workers/default/assets/assets/page-breadcrumb-BS0w94kG.js                                     1.81 kB │ gzip:   0.77 kB
+.cloudflare/output/v0/workers/default/assets/assets/goober.modern-Bnjo67M2.js                                       1.86 kB │ gzip:   1.07 kB
+.cloudflare/output/v0/workers/default/assets/assets/path-Cm5B7C0r.js                                                1.89 kB │ gzip:   0.97 kB
+.cloudflare/output/v0/workers/default/assets/assets/confirm-DHL7pcW4.js                                             1.94 kB │ gzip:   0.78 kB
+.cloudflare/output/v0/workers/default/assets/assets/useSelector-C-BrvMZH.js                                         1.99 kB │ gzip:   0.86 kB
+.cloudflare/output/v0/workers/default/assets/assets/progress-BeS6lSzG.js                                            2.08 kB │ gzip:   1.01 kB
+.cloudflare/output/v0/workers/default/assets/assets/complete-CAT2SVwV.js                                            2.26 kB │ gzip:   1.06 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-C5az1qvD.js                                                2.32 kB │ gzip:   1.10 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-Bt5HrIfJ.js                                                2.43 kB │ gzip:   1.07 kB
+.cloudflare/output/v0/workers/default/assets/assets/sheet-BMBU2E0y.js                                               2.49 kB │ gzip:   0.90 kB
+.cloudflare/output/v0/workers/default/assets/assets/newsletter--4houUW5.js                                          2.52 kB │ gzip:   0.76 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-roTKF2qh.js                                                2.53 kB │ gzip:   1.10 kB
+.cloudflare/output/v0/workers/default/assets/assets/terms-Ctf_VFrW.js                                               2.53 kB │ gzip:   1.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/privacy-D0aYMCSy.js                                             2.54 kB │ gzip:   1.09 kB
+.cloudflare/output/v0/workers/default/assets/assets/dialog-BWU4VgH-.js                                              2.56 kB │ gzip:   0.95 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard-session-guard-CZWns4jP.js                             2.59 kB │ gzip:   1.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/reset-password-DqCxH_zt.js                                      2.64 kB │ gzip:   1.16 kB
+.cloudflare/output/v0/workers/default/assets/assets/about-wLPkbR8f.js                                               2.71 kB │ gzip:   1.15 kB
+.cloudflare/output/v0/workers/default/assets/assets/service-D468MzxP.js                                             2.72 kB │ gzip:   1.15 kB
+.cloudflare/output/v0/workers/default/assets/assets/forgot-password-B9DDw8va.js                                     2.73 kB │ gzip:   1.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/team-data-iPIfT3U2.js                                           2.78 kB │ gzip:   1.32 kB
+.cloudflare/output/v0/workers/default/assets/assets/avatar-CMwKP5U9.js                                              2.83 kB │ gzip:   1.29 kB
+.cloudflare/output/v0/workers/default/assets/assets/client-DMjdqtwS.js                                              2.86 kB │ gzip:   1.48 kB
+.cloudflare/output/v0/workers/default/assets/assets/esm-ByXmcSqk.js                                                 2.89 kB │ gzip:   1.24 kB
+.cloudflare/output/v0/workers/default/assets/assets/flickering-grid-backdrop-CFTZMXCK.js                            2.92 kB │ gzip:   1.43 kB
+.cloudflare/output/v0/workers/default/assets/assets/checkout-status-page-BUcV3jIF.js                                3.21 kB │ gzip:   1.31 kB
+.cloudflare/output/v0/workers/default/assets/assets/utils-DCvbpOtd.js                                               3.25 kB │ gzip:   1.51 kB
+.cloudflare/output/v0/workers/default/assets/assets/auth-LTrSJLn_.js                                                3.44 kB │ gzip:   1.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/react-dom-UJG8Qsxk.js                                           3.57 kB │ gzip:   1.35 kB
+.cloudflare/output/v0/workers/default/assets/assets/team-DHjFaJ2W.js                                                3.64 kB │ gzip:   1.31 kB
+.cloudflare/output/v0/workers/default/assets/assets/content-mdx-components-xqU-Q4K-.js                              3.71 kB │ gzip:   1.75 kB
+.cloudflare/output/v0/workers/default/assets/assets/unsubscribe-Bg0Oe1Kq.js                                         3.85 kB │ gzip:   1.19 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard-loading-state-DPbxHmq6.js                             4.01 kB │ gzip:   1.07 kB
+.cloudflare/output/v0/workers/default/assets/assets/sign-in-CQCV_sXH.js                                             4.09 kB │ gzip:   1.61 kB
+.cloudflare/output/v0/workers/default/assets/assets/switch-7MSNnLaY.js                                              4.25 kB │ gzip:   1.80 kB
+.cloudflare/output/v0/workers/default/assets/assets/checkbox-D7BCXLHs.js                                            4.41 kB │ gzip:   1.88 kB
+.cloudflare/output/v0/workers/default/assets/assets/BRS44MK7-DtOpT2W3.js                                            4.54 kB │ gzip:   1.77 kB
+.cloudflare/output/v0/workers/default/assets/assets/esm-meVpVuNB.js                                                 4.62 kB │ gzip:   1.53 kB
+.cloudflare/output/v0/workers/default/assets/assets/table-of-contents-DX4p9pY-.js                                   4.67 kB │ gzip:   1.80 kB
+.cloudflare/output/v0/workers/default/assets/assets/button-Dc598ZF4.js                                              4.83 kB │ gzip:   2.06 kB
+.cloudflare/output/v0/workers/default/assets/assets/seo-D6Q2u9lk.js                                                 4.85 kB │ gzip:   1.80 kB
+.cloudflare/output/v0/workers/default/assets/assets/accordion-DLX3Vtu1.js                                           5.11 kB │ gzip:   2.01 kB
+.cloudflare/output/v0/workers/default/assets/assets/recover-jixnig3H.js                                             5.13 kB │ gzip:   1.68 kB
+.cloudflare/output/v0/workers/default/assets/assets/common-gVOkaIAr.js                                              5.35 kB │ gzip:   2.39 kB
+.cloudflare/output/v0/workers/default/assets/assets/tabs-C3L833_9.js                                                5.35 kB │ gzip:   1.94 kB
+.cloudflare/output/v0/workers/default/assets/assets/pricing-CaK6iWQM.js                                             5.78 kB │ gzip:   2.17 kB
+.cloudflare/output/v0/workers/default/assets/assets/public-url-T7I5WGfm.js                                          5.81 kB │ gzip:   2.77 kB
+.cloudflare/output/v0/workers/default/assets/assets/blog-CQziSQYQ.js                                                6.02 kB │ gzip:   2.11 kB
+.cloudflare/output/v0/workers/default/assets/assets/start-CCXIntfe.js                                               6.09 kB │ gzip:   1.82 kB
+.cloudflare/output/v0/workers/default/assets/assets/blog_._slug-BCTitYkv.js                                         6.43 kB │ gzip:   2.28 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard-view-persistence-C1tbCXyE.js                          6.48 kB │ gzip:   2.71 kB
+.cloudflare/output/v0/workers/default/assets/assets/sign-up-CWFAbtW2.js                                             6.66 kB │ gzip:   2.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/customizing-your-saas-template-CvuLf1HJ.js                      6.79 kB │ gzip:   2.30 kB
+.cloudflare/output/v0/workers/default/assets/assets/checkout-link-button-CHR2_xWa.js                                6.98 kB │ gzip:   2.59 kB
+.cloudflare/output/v0/workers/default/assets/assets/format-Cfi-62ay.js                                              7.09 kB │ gzip:   2.39 kB
+.cloudflare/output/v0/workers/default/assets/assets/saasLanding-uTIoC9C7.js                                         7.23 kB │ gzip:   3.03 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-CziKykj1.js                                                7.44 kB │ gzip:   2.77 kB
+.cloudflare/output/v0/workers/default/assets/assets/react-DQyofxZ5.js                                               7.52 kB │ gzip:   2.88 kB
+.cloudflare/output/v0/workers/default/assets/assets/introduction-Cynb0zHo.js                                        7.53 kB │ gzip:   2.20 kB
+.cloudflare/output/v0/workers/default/assets/assets/footer-MBhw1FFY.js                                              7.88 kB │ gzip:   2.69 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-Bz7bI3b4.js                                                8.42 kB │ gzip:   2.97 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-RYsEx5Gt.js                                                8.47 kB │ gzip:   3.03 kB
+.cloudflare/output/v0/workers/default/assets/assets/getting-started-with-tanship-saas-template-DPguowig.js          8.56 kB │ gzip:   2.25 kB
+.cloudflare/output/v0/workers/default/assets/assets/sidebar-C5iStbhY.js                                             8.90 kB │ gzip:   2.91 kB
+.cloudflare/output/v0/workers/default/assets/assets/Trans-C8ahV6fm.js                                               9.41 kB │ gzip:   4.04 kB
+.cloudflare/output/v0/workers/default/assets/assets/ai-klaRjFY3.js                                                  9.45 kB │ gzip:   3.43 kB
+.cloudflare/output/v0/workers/default/assets/assets/contact-BxMuLDrW.js                                            10.36 kB │ gzip:   3.33 kB
+.cloudflare/output/v0/workers/default/assets/assets/commercial-license-CYZfrXEQ.js                                 10.95 kB │ gzip:   4.75 kB
+.cloudflare/output/v0/workers/default/assets/assets/deploying-tanstack-start-to-cloudflare-workers-uqSBMpmy.js     11.59 kB │ gzip:   2.66 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.settings.connections-BwnQ9qzh.js                     12.13 kB │ gzip:   2.09 kB
+.cloudflare/output/v0/workers/default/assets/assets/isSameYear-LOtRYDiZ.js                                         12.88 kB │ gzip:   3.60 kB
+.cloudflare/output/v0/workers/default/assets/assets/tooltip-BHOskg6W.js                                            13.18 kB │ gzip:   4.97 kB
+.cloudflare/output/v0/workers/default/assets/assets/es2015-0Nqu_CYy.js                                             13.69 kB │ gzip:   5.34 kB
+.cloudflare/output/v0/workers/default/assets/assets/react-BkBZRuXZ.js                                              13.95 kB │ gzip:   4.58 kB
+.cloudflare/output/v0/workers/default/assets/assets/tech-stack-icons-BNQdBWRx.js                                   14.55 kB │ gzip:   6.67 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.settings.billing-B5iSplZr.js                         16.42 kB │ gzip:   5.01 kB
+.cloudflare/output/v0/workers/default/assets/assets/blog-data-CpC6ndNT.js                                          16.90 kB │ gzip:   5.00 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.settings.notifications-DxLCeDnj.js                   17.29 kB │ gzip:   2.41 kB
+.cloudflare/output/v0/workers/default/assets/assets/FloatingTanStackRouterDevtools-CqogiFob-h-DYm-5F.js            19.33 kB │ gzip:   5.06 kB
+.cloudflare/output/v0/workers/default/assets/assets/select-BsCn6gum.js                                             22.82 kB │ gzip:   7.65 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard-QABAnf72.js                                          22.83 kB │ gzip:   8.04 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.apps.users-B74qnlzl.js                               23.44 kB │ gzip:   5.74 kB
+.cloudflare/output/v0/workers/default/assets/assets/guides-page-dtocnumC.js                                        23.72 kB │ gzip:   8.54 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard-BUmuUmeB.js                                          23.73 kB │ gzip:   8.00 kB
+.cloudflare/output/v0/workers/default/assets/assets/main-BiinFHUm.js                                               23.84 kB │ gzip:   5.41 kB
+.cloudflare/output/v0/workers/default/assets/assets/context-De2EB1AA-DwYrw3q9.js                                   24.76 kB │ gzip:   9.65 kB
+.cloudflare/output/v0/workers/default/assets/assets/dropdown-menu-CTklv_ob.js                                      25.20 kB │ gzip:   7.33 kB
+.cloudflare/output/v0/workers/default/assets/assets/utils-B9URw_CD.js                                              26.93 kB │ gzip:   8.59 kB
+.cloudflare/output/v0/workers/default/assets/assets/dist-BLc8jfwT.js                                               28.24 kB │ gzip:  10.91 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.apps.calendar-CAM8kZfJ.js                            29.06 kB │ gzip:   7.73 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.apps.tasks-BWLKzwrI.js                               29.86 kB │ gzip:   7.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.apps.chat-Bo9dBANk.js                                31.02 kB │ gzip:   8.24 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.settings.account-DC1gZGAP.js                         32.38 kB │ gzip:   8.18 kB
+.cloudflare/output/v0/workers/default/assets/assets/routes-CNnc4nDY.js                                             35.08 kB │ gzip:   8.83 kB
+.cloudflare/output/v0/workers/default/assets/assets/form-DnMjRWsd.js                                               35.38 kB │ gzip:  12.54 kB
+.cloudflare/output/v0/workers/default/assets/assets/createServerFn-BaIbcBJ8.js                                     36.13 kB │ gzip:  11.69 kB
+.cloudflare/output/v0/workers/default/assets/assets/navbar-BqLSlSJX.js                                             38.28 kB │ gzip:  10.76 kB
+.cloudflare/output/v0/workers/default/assets/assets/landing-CBlI0vme.js                                            40.02 kB │ gzip:  12.92 kB
+.cloudflare/output/v0/workers/default/assets/assets/showcase-variant-BgJ9nDwG.js                                   40.17 kB │ gzip:  10.60 kB
+.cloudflare/output/v0/workers/default/assets/assets/BaseTanStackRouterDevtoolsPanel-B-iktbLX-9OfS9SGT.js           42.80 kB │ gzip:  11.99 kB
+.cloudflare/output/v0/workers/default/assets/assets/changelog-Eas5t0yX.js                                          43.69 kB │ gzip:  11.37 kB
+.cloudflare/output/v0/workers/default/assets/assets/ai-CXB62b81.js                                                 43.91 kB │ gzip:  10.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/UCKGINXI-kdiq8f7H.js                                           43.96 kB │ gzip:  16.27 kB
+.cloudflare/output/v0/workers/default/assets/assets/cloudflare-turnstile-tanstack-start-contact-form-DcyZAEl0.js   46.47 kB │ gzip:   5.92 kB
+.cloudflare/output/v0/workers/default/assets/assets/lib-BRE0gMu2.js                                                50.85 kB │ gzip:  13.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/seo-Bg34mTl8.js                                                50.91 kB │ gzip:  16.43 kB
+.cloudflare/output/v0/workers/default/assets/assets/popover-BtV5M5mR.js                                            58.32 kB │ gzip:  17.97 kB
+.cloudflare/output/v0/workers/default/assets/assets/schemas-DDqXpoK5.js                                            59.36 kB │ gzip:  16.11 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.apps.mail-CItY1dgk.js                                67.26 kB │ gzip:  20.88 kB
+.cloudflare/output/v0/workers/default/assets/assets/theme-data-Bse2qEWd.js                                         98.56 kB │ gzip:  14.08 kB
+.cloudflare/output/v0/workers/default/assets/assets/desktop-ui-stage-DUAO75C_.js                                  142.51 kB │ gzip:  46.53 kB
+.cloudflare/output/v0/workers/default/assets/assets/DDOMPUKY-CDdXQgfm.js                                          205.37 kB │ gzip:  55.91 kB
+.cloudflare/output/v0/workers/default/assets/assets/dashboard.index-D73_B_CK.js                                   417.68 kB │ gzip: 117.21 kB
+.cloudflare/output/v0/workers/default/assets/assets/index-CdzJ5BpR.js                                             428.36 kB │ gzip: 135.33 kB
+
+✓ built in 3.12s
+vite v8.1.3 building ssr environment for production...
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection (93%)
+  - @mdx-js/rollup (4%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[2Ktransforming...✓ 5752 modules transformed.
+rendering chunks...
+computing gzip size...
+.cloudflare/output/v0/workers/default/bundle/assets/oxanium-latin-ext-wght-normal-C7ptlTmX.woff2                      7.82 kB
+.cloudflare/output/v0/workers/default/bundle/assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2                     10.28 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sometype-mono-latin-ext-wght-normal-DmpdmRO1.woff2               10.77 kB
+.cloudflare/output/v0/workers/default/bundle/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2             11.14 kB
+.cloudflare/output/v0/workers/default/bundle/assets/fira-code-latin-ext-wght-normal-Dvfvaomy.woff2                   13.27 kB
+.cloudflare/output/v0/workers/default/bundle/assets/oxanium-latin-wght-normal-BwpvAp5U.woff2                         14.04 kB
+.cloudflare/output/v0/workers/default/bundle/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2                  14.69 kB
+.cloudflare/output/v0/workers/default/bundle/assets/outfit-latin-ext-wght-normal-DdQaqQDo.woff2                      14.80 kB
+.cloudflare/output/v0/workers/default/bundle/assets/azeret-mono-latin-ext-wght-normal-CaAVEd4C.woff2                 14.84 kB
+.cloudflare/output/v0/workers/default/bundle/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2                     15.12 kB
+.cloudflare/output/v0/workers/default/bundle/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2              15.19 kB
+.cloudflare/output/v0/workers/default/bundle/assets/martian-mono-latin-ext-wght-normal-DlL6xMw5.woff2                15.90 kB
+.cloudflare/output/v0/workers/default/bundle/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2                       16.51 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sometype-mono-latin-wght-normal-CJRe4Bmt.woff2                   16.64 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2                     18.22 kB
+.cloudflare/output/v0/workers/default/bundle/assets/public-sans-latin-ext-wght-normal-MQgHevqp.woff2                 18.47 kB
+.cloudflare/output/v0/workers/default/bundle/assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2               18.94 kB
+.cloudflare/output/v0/workers/default/bundle/assets/lora-latin-ext-wght-normal-C2Wlntb9.woff2                        20.08 kB
+.cloudflare/output/v0/workers/default/bundle/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2                         20.15 kB
+.cloudflare/output/v0/workers/default/bundle/assets/roboto-slab-latin-ext-wght-normal-DFXT9gkm.woff2                 21.18 kB
+.cloudflare/output/v0/workers/default/bundle/assets/source-code-pro-latin-wght-normal-BP8Zz55n.woff2                 22.04 kB
+.cloudflare/output/v0/workers/default/bundle/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2                   22.28 kB
+.cloudflare/output/v0/workers/default/bundle/assets/roboto-mono-latin-ext-wght-normal-QAYlOegK.woff2                 22.91 kB
+.cloudflare/output/v0/workers/default/bundle/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2                      23.12 kB
+.cloudflare/output/v0/workers/default/bundle/assets/martian-mono-latin-wght-normal-5W32yIyr.woff2                    23.55 kB
+.cloudflare/output/v0/workers/default/bundle/assets/manrope-latin-wght-normal-DHIcAJRg.woff2                         24.83 kB
+.cloudflare/output/v0/workers/default/bundle/assets/azeret-mono-latin-wght-normal-BhHwRSCm.woff2                     26.16 kB
+.cloudflare/output/v0/workers/default/bundle/assets/public-sans-latin-wght-normal-DdeTHZLK.woff2                     26.83 kB
+.cloudflare/output/v0/workers/default/bundle/assets/nunito-sans-latin-ext-wght-normal-DMEAsnHD.woff2                 27.90 kB
+.cloudflare/output/v0/workers/default/bundle/assets/source-sans-3-latin-wght-normal-BqRLTx4X.woff2                   28.74 kB
+.cloudflare/output/v0/workers/default/bundle/assets/roboto-latin-ext-wght-normal-DYIxWhlt.woff2                      29.39 kB
+.cloudflare/output/v0/workers/default/bundle/assets/geist-latin-wght-normal-BgDaEnEv.woff2                           29.40 kB
+.cloudflare/output/v0/workers/default/bundle/assets/reddit-mono-latin-ext-wght-normal-DCLCrQhA.woff2                 29.72 kB
+.cloudflare/output/v0/workers/default/bundle/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2                 30.09 kB
+.cloudflare/output/v0/workers/default/bundle/assets/reddit-mono-latin-wght-normal-BvKtqVOO.woff2                     30.49 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2               30.96 kB
+.cloudflare/output/v0/workers/default/bundle/assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2                     31.07 kB
+.cloudflare/output/v0/workers/default/bundle/assets/raleway-latin-ext-wght-normal-CwtNDoQR.woff2                     31.48 kB
+.cloudflare/output/v0/workers/default/bundle/assets/noto-sans-mono-latin-wght-normal-BOJxtwUa.woff2                  32.10 kB
+.cloudflare/output/v0/workers/default/bundle/assets/outfit-latin-wght-normal-Bc-8i84L.woff2                          32.29 kB
+.cloudflare/output/v0/workers/default/bundle/assets/roboto-mono-latin-wght-normal-CZtBPCCa.woff2                     32.79 kB
+.cloudflare/output/v0/workers/default/bundle/assets/source-code-pro-latin-ext-wght-normal-0UZNSh4u.woff2             33.56 kB
+.cloudflare/output/v0/workers/default/bundle/assets/roboto-slab-latin-wght-normal-NGSZfXMW.woff2                     34.23 kB
+.cloudflare/output/v0/workers/default/bundle/assets/noto-sans-latin-wght-normal-BYSzYMf3.woff2                       35.82 kB
+.cloudflare/output/v0/workers/default/bundle/assets/fira-code-latin-wght-normal-CHoedHDv.woff2                       36.27 kB
+.cloudflare/output/v0/workers/default/bundle/assets/noto-serif-latin-wght-normal-DKWgU5qY.woff2                      36.75 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2                         36.93 kB
+.cloudflare/output/v0/workers/default/bundle/assets/lora-latin-wght-normal-BiLcIKcI.woff2                            37.78 kB
+.cloudflare/output/v0/workers/default/bundle/assets/montserrat-latin-wght-normal-l_AIctKy.woff2                      37.95 kB
+.cloudflare/output/v0/workers/default/bundle/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2                  40.40 kB
+.cloudflare/output/v0/workers/default/bundle/assets/roboto-latin-wght-normal-ccAYIvAh.woff2                          43.13 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2                   45.71 kB
+.cloudflare/output/v0/workers/default/bundle/assets/raleway-latin-wght-normal-CSF1BaNN.woff2                         48.26 kB
+.cloudflare/output/v0/workers/default/bundle/assets/source-sans-3-latin-ext-wght-normal-C8iNium2.woff2               60.08 kB
+.cloudflare/output/v0/workers/default/bundle/assets/montserrat-latin-ext-wght-normal-BsZE-iaG.woff2                  70.68 kB
+.cloudflare/output/v0/workers/default/bundle/assets/merriweather-latin-ext-wght-normal-BZx4mOJf.woff2                74.96 kB
+.cloudflare/output/v0/workers/default/bundle/assets/merriweather-latin-wght-normal-BovdrKvB.woff2                    97.54 kB
+.cloudflare/output/v0/workers/default/bundle/.vite/manifest.json                                                    148.68 kB │ gzip:  18.05 kB
+.cloudflare/output/v0/workers/default/bundle/assets/noto-sans-mono-latin-ext-wght-normal-Co5HW6fV.woff2             159.04 kB
+.cloudflare/output/v0/workers/default/bundle/assets/noto-sans-latin-ext-wght-normal-W1qJv59z.woff2                  167.96 kB
+.cloudflare/output/v0/workers/default/bundle/assets/noto-serif-latin-ext-wght-normal-NX2Olof3.woff2                 186.55 kB
+.cloudflare/output/v0/workers/default/bundle/assets/routes-BsP22Mo3.css                                               0.33 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/bundle/assets/styles-D1BROO9u.css                                             281.53 kB │ gzip:  41.45 kB
+.cloudflare/output/v0/workers/default/bundle/assets/creem-C2rVwQd7.js                                                 0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/database-Fy774cxk.js                                              0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/deployment-Dun1wXcS.js                                            0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/email-B-SQj0Ai.js                                                 0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/environment-variables-DcyVRZr0.js                                 0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/formatting-linting-CCxz1P9h.js                                    0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/forms-0k9a5BXZ.js                                                 0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/getting-started-DFpe4OV_.js                                       0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/internationalization-C83XjSG0.js                                  0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/introduction-DJvobMJ8.js                                          0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/layout-customizer-D3VHr40X.js                                     0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/mdx-authoring-BQLApuNq.js                                         0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/navigation-B-3wwfGu.js                                            0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/newsletter-DUN4hB-f.js                                            0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/pages-routing-CZN0xJFw.js                                         0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/payment-BCdqbw0A.js                                               0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/paypal-BA_Ohbf8.js                                                0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/project-structure-ClDJBJRu.js                                     0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/quick-start-B1-FfLD7.js                                           0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/seo-Cidh5IkK.js                                                   0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/stripe-C_8UY4Wm.js                                                0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/testing-xYNp_PMU.js                                               0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/theme-customizer-67jfMxt7.js                                      0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/typescript-BM5bJOAC.js                                            0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/typography-DUMHrVrJ.js                                            0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/updating-B9vPNKRy.js                                              0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/contact-form-CBgt20jT.js                                          0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ai-BCKP7SC6.js                                                    0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/animation-DyzplP4D.js                                             0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/app-primitives-vpXGurdp.js                                        0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/authentication-BiAPXFon.js                                        0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/blog-DUqz1iYv.js                                                  0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/changelog-vBiJkvWY.js                                             0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ci-cd-BjyFS3aJ.js                                                 0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/cloudflare-turnstile-tanstack-start-contact-form-BzI3Xds4.js      0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/components-CWjcR0i0.js                                            0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/configuration-D-s2NOL8.js                                         0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/customizing-your-saas-template-ByzIrNib.js                        0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/deploying-tanstack-start-to-cloudflare-workers-DSshqUlz.js        0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/getting-started-with-tanship-saas-template-BbrabOrN.js            0.12 kB │ gzip:   0.11 kB
+.cloudflare/output/v0/workers/default/bundle/assets/kysely-adapter-bUFbyVEc.js                                        0.13 kB │ gzip:   0.10 kB
+.cloudflare/output/v0/workers/default/bundle/assets/theme-customizer-B3vTFobr.js                                      0.13 kB │ gzip:   0.12 kB
+.cloudflare/output/v0/workers/default/bundle/assets/get-initials-Clvd1NTr.js                                          0.18 kB │ gzip:   0.16 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-Cr_KyzVK.js                                                  0.21 kB │ gzip:   0.17 kB
+.cloudflare/output/v0/workers/default/bundle/assets/root-BkKgunb-.js                                                  0.25 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/bundle/assets/render_resend-B1SSQ4f7.js                                         0.25 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/bundle/assets/empty-plugin-adapters-D_0twvAa.js                                 0.28 kB │ gzip:   0.18 kB
+.cloudflare/output/v0/workers/default/bundle/assets/start-CBLqAuS4.js                                                 0.28 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/bundle/assets/faq-items-CuP0iaNg.js                                             0.28 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/bundle/assets/pricing-faq-items-DXk6DHrW.js                                     0.30 kB │ gzip:   0.21 kB
+.cloudflare/output/v0/workers/default/bundle/assets/A767CXXU-Dxq3YCQS.js                                              0.32 kB │ gzip:   0.22 kB
+.cloudflare/output/v0/workers/default/bundle/assets/check-DedtawVG.js                                                 0.37 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/bundle/assets/capabilities-iYcfLGoT.js                                          0.37 kB │ gzip:   0.25 kB
+.cloudflare/output/v0/workers/default/bundle/assets/chevron-down-B6vu0oBL.js                                          0.38 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/bundle/assets/chevron-left-ZAfi0MCT.js                                          0.38 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/bundle/assets/chevron-right-BlI0wyVE.js                                         0.39 kB │ gzip:   0.27 kB
+.cloudflare/output/v0/workers/default/bundle/assets/x-CFSFNFWY.js                                                     0.40 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/bundle/assets/plus-PgyvGZbA.js                                                  0.40 kB │ gzip:   0.28 kB
+.cloudflare/output/v0/workers/default/bundle/assets/arrow-up-CoYYQPgD.js                                              0.42 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/bundle/assets/clock-D1TZpGdS.js                                                 0.43 kB │ gzip:   0.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-D-zXg2Sk.js                                                  0.43 kB │ gzip:   0.24 kB
+.cloudflare/output/v0/workers/default/bundle/assets/search-CESdgteY.js                                                0.43 kB │ gzip:   0.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/trending-up-D7NsN5n9.js                                           0.44 kB │ gzip:   0.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/trending-down-BLNakPfP.js                                         0.44 kB │ gzip:   0.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/circle-check-gsmDxw96.js                                          0.45 kB │ gzip:   0.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/createServerRpc-DGpwpob_.js                                       0.45 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/bundle/assets/panel-left-BXSvI0CH.js                                            0.46 kB │ gzip:   0.31 kB
+.cloudflare/output/v0/workers/default/bundle/assets/skeleton-C4X632bt.js                                              0.46 kB │ gzip:   0.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/menu-UCe4-P44.js                                                  0.46 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/bundle/assets/mail-bvEXmqVn.js                                                  0.47 kB │ gzip:   0.33 kB
+.cloudflare/output/v0/workers/default/bundle/assets/info-DTqZuxDf.js                                                  0.48 kB │ gzip:   0.31 kB
+.cloudflare/output/v0/workers/default/bundle/assets/credit-card-B_gSXfHs.js                                           0.49 kB │ gzip:   0.32 kB
+.cloudflare/output/v0/workers/default/bundle/assets/type-DtQVR_aL.js                                                  0.49 kB │ gzip:   0.32 kB
+.cloudflare/output/v0/workers/default/bundle/assets/copy-BXTCJPIV.js                                                  0.50 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/zap-avxYXzXG.js                                                   0.50 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/upload-BU9jEq4f.js                                                0.51 kB │ gzip:   0.32 kB
+.cloudflare/output/v0/workers/default/bundle/assets/eye-C4divQaf.js                                                   0.51 kB │ gzip:   0.33 kB
+.cloudflare/output/v0/workers/default/bundle/assets/download-CvQ7GQd8.js                                              0.51 kB │ gzip:   0.32 kB
+.cloudflare/output/v0/workers/default/bundle/assets/map-pin-DSkQ2ek7.js                                               0.52 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/mic-RXE1kYGd.js                                                   0.52 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/globe-nD5EV094.js                                                 0.52 kB │ gzip:   0.32 kB
+.cloudflare/output/v0/workers/default/bundle/assets/matchContext-CsxUZeXJ.js                                          0.53 kB │ gzip:   0.29 kB
+.cloudflare/output/v0/workers/default/bundle/assets/pencil-CsD54Ugp.js                                                0.53 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ellipsis-CvT4-oSA.js                                              0.53 kB │ gzip:   0.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/braces-DibpAHKJ.js                                                0.53 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/database-311rki-7.js                                              0.53 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/book-open-Cq37SvC1.js                                             0.54 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/bell-Ci7RN4Zx.js                                                  0.54 kB │ gzip:   0.37 kB
+.cloudflare/output/v0/workers/default/bundle/assets/chart-column-DBT3yYuM.js                                          0.55 kB │ gzip:   0.33 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ellipsis-vertical-Dtri4Tzg.js                                     0.55 kB │ gzip:   0.31 kB
+.cloudflare/output/v0/workers/default/bundle/assets/calendar-DtYLeqa4.js                                              0.57 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/image-C1wAcf3w.js                                                 0.57 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/order-summary-BH5MqWYz.js                                         0.57 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/clsx-B9y30q0U.js                                                  0.58 kB │ gzip:   0.32 kB
+.cloudflare/output/v0/workers/default/bundle/assets/use-global-theme-config-DZ3I93gq.js                               0.59 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/auth-guard-cache-CTHY8_g9.js                                      0.60 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/shopping-cart-COf-6fUS.js                                         0.60 kB │ gzip:   0.37 kB
+.cloudflare/output/v0/workers/default/bundle/assets/users-DkJHtzVs.js                                                 0.60 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/cancel-C4CrFNiq.js                                                0.60 kB │ gzip:   0.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/crown-DJiLLjqi.js                                                 0.61 kB │ gzip:   0.39 kB
+.cloudflare/output/v0/workers/default/bundle/assets/refresh-cw-DW5gGAbd.js                                            0.62 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/utils--bHK2Yo1.js                                                 0.62 kB │ gzip:   0.38 kB
+.cloudflare/output/v0/workers/default/bundle/assets/trash-2-BUHkqz_Z.js                                               0.63 kB │ gzip:   0.35 kB
+.cloudflare/output/v0/workers/default/bundle/assets/file-text-CqFTnG5t.js                                             0.64 kB │ gzip:   0.35 kB
+.cloudflare/output/v0/workers/default/bundle/assets/public-page-typography-SVNbSLZl.js                                0.64 kB │ gzip:   0.35 kB
+.cloudflare/output/v0/workers/default/bundle/assets/success-DwWgMuv_.js                                               0.64 kB │ gzip:   0.35 kB
+.cloudflare/output/v0/workers/default/bundle/assets/_-DAiGGoCN.js                                                     0.66 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/createSsrRpc-DsvBJNH0.js                                          0.66 kB │ gzip:   0.39 kB
+.cloudflare/output/v0/workers/default/bundle/assets/reveal-DtsM_zUP.js                                                0.67 kB │ gzip:   0.42 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-ClP5bTV_.js                                                  0.67 kB │ gzip:   0.38 kB
+.cloudflare/output/v0/workers/default/bundle/assets/guides-Co8fMku_.js                                                0.67 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/star-CivyGYPu.js                                                  0.71 kB │ gzip:   0.43 kB
+.cloudflare/output/v0/workers/default/bundle/assets/newsletter-navigation-s_BEXgY9.js                                 0.74 kB │ gzip:   0.33 kB
+.cloudflare/output/v0/workers/default/bundle/assets/settings-D9uxBaNf.js                                              0.75 kB │ gzip:   0.39 kB
+.cloudflare/output/v0/workers/default/bundle/assets/session-Bxzgxmx1.js                                               0.76 kB │ gzip:   0.40 kB
+.cloudflare/output/v0/workers/default/bundle/assets/isToday-Dp56H6zO.js                                               0.78 kB │ gzip:   0.43 kB
+.cloudflare/output/v0/workers/default/bundle/assets/capabilities-DAiV-hdI.js                                          0.80 kB │ gzip:   0.41 kB
+.cloudflare/output/v0/workers/default/bundle/assets/loading-spinner-D8Rum8eM.js                                       0.81 kB │ gzip:   0.46 kB
+.cloudflare/output/v0/workers/default/bundle/assets/app-image-Wox6I-xu.js                                             0.82 kB │ gzip:   0.47 kB
+.cloudflare/output/v0/workers/default/bundle/assets/collapsible-BujzrRMu.js                                           0.85 kB │ gzip:   0.33 kB
+.cloudflare/output/v0/workers/default/bundle/assets/google-auth-icon-D7WGysoW.js                                      0.85 kB │ gzip:   0.54 kB
+.cloudflare/output/v0/workers/default/bundle/assets/palette-BA2OqIAq.js                                               0.86 kB │ gzip:   0.42 kB
+.cloudflare/output/v0/workers/default/bundle/assets/forgot-password-CpDHuxL6.js                                       0.87 kB │ gzip:   0.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/complete-Be8BdjqG.js                                              0.90 kB │ gzip:   0.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/confirm-DSRmyGZB.js                                               0.90 kB │ gzip:   0.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/password-policy-CoBKADfw.js                                       0.90 kB │ gzip:   0.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/types-B7XYmXIr.js                                                 0.91 kB │ gzip:   0.42 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ai-contracts-CxknbPfv.js                                          0.91 kB │ gzip:   0.52 kB
+.cloudflare/output/v0/workers/default/bundle/assets/app-link-oDoB3SMj.js                                              0.93 kB │ gzip:   0.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/unsubscribe-bywXjI66.js                                           0.93 kB │ gzip:   0.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sign-in-BgiDOwzu.js                                               0.93 kB │ gzip:   0.47 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sign-up-D-Q91QRK.js                                               0.93 kB │ gzip:   0.47 kB
+.cloudflare/output/v0/workers/default/bundle/assets/auth-error-CQvNPMpU.js                                            0.93 kB │ gzip:   0.48 kB
+.cloudflare/output/v0/workers/default/bundle/assets/card-decorator-CWlL0SNi.js                                        0.93 kB │ gzip:   0.46 kB
+.cloudflare/output/v0/workers/default/bundle/assets/not-found-DhdZhR3a.js                                             0.94 kB │ gzip:   0.51 kB
+.cloudflare/output/v0/workers/default/bundle/assets/check-email-I0OHF_q6.js                                           0.95 kB │ gzip:   0.49 kB
+.cloudflare/output/v0/workers/default/bundle/assets/textarea-CLJTIP14.js                                              0.95 kB │ gzip:   0.53 kB
+.cloudflare/output/v0/workers/default/bundle/assets/twitter-BLUHH_n4.js                                               1.06 kB │ gzip:   0.54 kB
+.cloudflare/output/v0/workers/default/bundle/assets/3SOQGNRR-DOAO6QDT.js                                              1.06 kB │ gzip:   0.58 kB
+.cloudflare/output/v0/workers/default/bundle/assets/logo-BbJNaYCn.js                                                  1.07 kB │ gzip:   0.48 kB
+.cloudflare/output/v0/workers/default/bundle/assets/cancel-C527L8MU.js                                                1.10 kB │ gzip:   0.53 kB
+.cloudflare/output/v0/workers/default/bundle/assets/success-BBxPqBSd.js                                               1.11 kB │ gzip:   0.53 kB
+.cloudflare/output/v0/workers/default/bundle/assets/kysely-migration-tables-JkVUjPF_-BTCMYcJJ.js                      1.11 kB │ gzip:   0.61 kB
+.cloudflare/output/v0/workers/default/bundle/assets/input-Bb0ll5OR.js                                                 1.13 kB │ gzip:   0.59 kB
+.cloudflare/output/v0/workers/default/bundle/assets/landing-page-typography-BuB0pea_.js                               1.17 kB │ gzip:   0.52 kB
+.cloudflare/output/v0/workers/default/bundle/assets/typography-CE3N07eX.js                                            1.19 kB │ gzip:   0.45 kB
+.cloudflare/output/v0/workers/default/bundle/assets/useRouterState-biLVSiYU.js                                        1.20 kB │ gzip:   0.60 kB
+.cloudflare/output/v0/workers/default/bundle/assets/recover-COINYYf_.js                                               1.33 kB │ gzip:   0.64 kB
+.cloudflare/output/v0/workers/default/bundle/assets/__23tanstack-start-server-fn-resolver-Dc437LvF.js                 1.36 kB │ gzip:   0.64 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-CWE4n_xS.js                                                  1.40 kB │ gzip:   0.63 kB
+.cloudflare/output/v0/workers/default/bundle/assets/guides-B_0LJvLN.js                                                1.41 kB │ gzip:   0.66 kB
+.cloudflare/output/v0/workers/default/bundle/assets/locales-4ylenmFJ.js                                               1.42 kB │ gzip:   0.66 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ClientOnly-DczcM2jP.js                                            1.45 kB │ gzip:   0.70 kB
+.cloudflare/output/v0/workers/default/bundle/assets/jsx-runtime-Cmk1Bgb3.js                                           1.47 kB │ gzip:   0.67 kB
+.cloudflare/output/v0/workers/default/bundle/assets/label-ChBAoBqW.js                                                 1.53 kB │ gzip:   0.76 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-M1ebY2bx.js                                                  1.57 kB │ gzip:   0.75 kB
+.cloudflare/output/v0/workers/default/bundle/assets/_-GLA6N6D6.js                                                     1.58 kB │ gzip:   0.74 kB
+.cloudflare/output/v0/workers/default/bundle/assets/start-BYoBEl5O.js                                                 1.58 kB │ gzip:   0.71 kB
+.cloudflare/output/v0/workers/default/bundle/assets/order-summary-BCtm5-eh.js                                         1.60 kB │ gzip:   0.76 kB
+.cloudflare/output/v0/workers/default/bundle/assets/client-D0GmouQS.js                                                1.72 kB │ gzip:   0.80 kB
+.cloudflare/output/v0/workers/default/bundle/assets/badge-CbFg9zVy.js                                                 1.73 kB │ gzip:   0.78 kB
+.cloudflare/output/v0/workers/default/bundle/assets/rolldown-runtime-FZ4Itg2g.js                                      1.75 kB │ gzip:   0.79 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard-xOpWsyvo.js                                             1.75 kB │ gzip:   0.77 kB
+.cloudflare/output/v0/workers/default/bundle/assets/redirect-BDbpra0T.js                                              1.75 kB │ gzip:   0.85 kB
+.cloudflare/output/v0/workers/default/bundle/assets/profile-validation-CkDl9hgm.js                                    1.79 kB │ gzip:   0.63 kB
+.cloudflare/output/v0/workers/default/bundle/assets/search-dialog-DoWOFTbt.js                                         1.93 kB │ gzip:   0.78 kB
+.cloudflare/output/v0/workers/default/bundle/assets/separator-BnYrUYiN.js                                             1.96 kB │ gzip:   0.83 kB
+.cloudflare/output/v0/workers/default/bundle/assets/auth-error-CRgZLZhu.js                                            2.05 kB │ gzip:   0.79 kB
+.cloudflare/output/v0/workers/default/bundle/assets/useMatch-9DNdhTRx.js                                              2.05 kB │ gzip:   0.85 kB
+.cloudflare/output/v0/workers/default/bundle/assets/table-DyhpLiDG.js                                                 2.08 kB │ gzip:   0.67 kB
+.cloudflare/output/v0/workers/default/bundle/assets/card-IIO4fkaL.js                                                  2.12 kB │ gzip:   0.63 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sqlite-adapter-CmbcIa7C.js                                        2.22 kB │ gzip:   0.84 kB
+.cloudflare/output/v0/workers/default/bundle/assets/_auth-Bd0U0R0t.js                                                 2.23 kB │ gzip:   0.97 kB
+.cloudflare/output/v0/workers/default/bundle/assets/check-email-CLMVcg5K.js                                           2.33 kB │ gzip:   0.82 kB
+.cloudflare/output/v0/workers/default/bundle/assets/session-DOmG_yXu.js                                               2.36 kB │ gzip:   0.88 kB
+.cloudflare/output/v0/workers/default/bundle/assets/blog-hqnT1mJP.js                                                  2.36 kB │ gzip:   1.02 kB
+.cloudflare/output/v0/workers/default/bundle/assets/newsletter-page-card-C_WjUf5W.js                                  2.36 kB │ gzip:   0.87 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.settings.layout-BBommMJQ.js                             2.40 kB │ gzip:   0.84 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard-urls-Dl5WWEHY.js                                        2.42 kB │ gzip:   1.03 kB
+.cloudflare/output/v0/workers/default/bundle/assets/lazyRouteComponent-BEXMA_hu.js                                    2.51 kB │ gzip:   1.06 kB
+.cloudflare/output/v0/workers/default/bundle/assets/goober.modern-C5H2QMmK.js                                         2.59 kB │ gzip:   1.28 kB
+.cloudflare/output/v0/workers/default/bundle/assets/color-picker-Cm4G_G8S.js                                          2.74 kB │ gzip:   1.04 kB
+.cloudflare/output/v0/workers/default/bundle/assets/public-url-IVg_3MrO.js                                            2.84 kB │ gzip:   0.98 kB
+.cloudflare/output/v0/workers/default/bundle/assets/blog-card-C0kDvOQy.js                                             3.01 kB │ gzip:   1.02 kB
+.cloudflare/output/v0/workers/default/bundle/assets/use-current-user-N0QvT6ZV.js                                      3.09 kB │ gzip:   1.22 kB
+.cloudflare/output/v0/workers/default/bundle/assets/use-circular-transition-DYIRBg91.js                               3.23 kB │ gzip:   1.19 kB
+.cloudflare/output/v0/workers/default/bundle/assets/createLucideIcon-BU_brciF.js                                      3.34 kB │ gzip:   1.19 kB
+.cloudflare/output/v0/workers/default/bundle/assets/public-pricing-DuLuAdck.js                                        3.37 kB │ gzip:   1.09 kB
+.cloudflare/output/v0/workers/default/bundle/assets/page-breadcrumb-CFOWGrXq.js                                       3.44 kB │ gzip:   1.04 kB
+.cloudflare/output/v0/workers/default/bundle/assets/blog_._slug-ClxwMVv8.js                                           3.51 kB │ gzip:   1.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/team-data-BRQqu3we.js                                             3.58 kB │ gzip:   1.46 kB
+.cloudflare/output/v0/workers/default/bundle/assets/confirm-Du3Gw0xj.js                                               3.61 kB │ gzip:   1.16 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sheet-xe7aBxMB.js                                                 3.90 kB │ gzip:   1.12 kB
+.cloudflare/output/v0/workers/default/bundle/assets/theme-random-Ctjgy8Df.js                                          3.95 kB │ gzip:   1.41 kB
+.cloudflare/output/v0/workers/default/bundle/assets/d1-sqlite-dialect-BLC8LXE6-DsxcLjkd.js                            4.07 kB │ gzip:   1.53 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dialog-CXxE-o7d.js                                                4.22 kB │ gzip:   1.18 kB
+.cloudflare/output/v0/workers/default/bundle/assets/progress-BR68QBud.js                                              4.38 kB │ gzip:   1.56 kB
+.cloudflare/output/v0/workers/default/bundle/assets/complete-Cj8xW70P.js                                              4.60 kB │ gzip:   1.59 kB
+.cloudflare/output/v0/workers/default/bundle/assets/bun-sqlite-dialect-BW9W1_Ps-CwI211Ba.js                           4.75 kB │ gzip:   1.71 kB
+.cloudflare/output/v0/workers/default/bundle/assets/node-sqlite-dialect-C2frx9Kj.js                                   4.75 kB │ gzip:   1.70 kB
+.cloudflare/output/v0/workers/default/bundle/assets/path-CKaPpnFV.js                                                  5.31 kB │ gzip:   2.02 kB
+.cloudflare/output/v0/workers/default/bundle/assets/terms-BDtWUkmp.js                                                 5.32 kB │ gzip:   1.61 kB
+.cloudflare/output/v0/workers/default/bundle/assets/privacy-0qmBz09P.js                                               5.34 kB │ gzip:   1.62 kB
+.cloudflare/output/v0/workers/default/bundle/assets/reset-password-DFHI-Dry.js                                        5.55 kB │ gzip:   1.77 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-D3rVQU5O.js                                                  5.56 kB │ gzip:   1.76 kB
+.cloudflare/output/v0/workers/default/bundle/assets/membership-summary-CfmsI2Yu.js                                    5.57 kB │ gzip:   1.36 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-BdvlkhEN.js                                                  5.59 kB │ gzip:   1.71 kB
+.cloudflare/output/v0/workers/default/bundle/assets/about-qIL5PIK4.js                                                 5.68 kB │ gzip:   1.70 kB
+.cloudflare/output/v0/workers/default/bundle/assets/service-DqjucOZB.js                                               5.69 kB │ gzip:   1.70 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard-session-guard-E11EBSJ0.js                               6.03 kB │ gzip:   2.07 kB
+.cloudflare/output/v0/workers/default/bundle/assets/forgot-password-CC4h1mQn.js                                       6.04 kB │ gzip:   1.83 kB
+.cloudflare/output/v0/workers/default/bundle/assets/esm-DBBDn0hf.js                                                   6.18 kB │ gzip:   1.81 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-CefNgxx5.js                                                  6.24 kB │ gzip:   1.85 kB
+.cloudflare/output/v0/workers/default/bundle/assets/link-BML45B_5.js                                                  6.26 kB │ gzip:   2.33 kB
+.cloudflare/output/v0/workers/default/bundle/assets/avatar-443YWCO3.js                                                6.32 kB │ gzip:   1.98 kB
+.cloudflare/output/v0/workers/default/bundle/assets/checkout-status-page-yB-cIc7C.js                                  6.42 kB │ gzip:   1.93 kB
+.cloudflare/output/v0/workers/default/bundle/assets/react-dom-3k8_amCX.js                                             6.66 kB │ gzip:   1.96 kB
+.cloudflare/output/v0/workers/default/bundle/assets/content-mdx-components-XD0w97e7.js                                6.80 kB │ gzip:   2.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/unsubscribe-DeGySdog.js                                           6.88 kB │ gzip:   1.71 kB
+.cloudflare/output/v0/workers/default/bundle/assets/flickering-grid-backdrop-BmyIqXFv.js                              7.09 kB │ gzip:   2.59 kB
+.cloudflare/output/v0/workers/default/bundle/assets/team-DOLMPD8f.js                                                  7.33 kB │ gzip:   1.89 kB
+.cloudflare/output/v0/workers/default/bundle/assets/BJFB2RWJ-Cf2cdYsj.js                                              7.39 kB │ gzip:   2.23 kB
+.cloudflare/output/v0/workers/default/bundle/assets/useSelector-BznI-cjJ.js                                           7.54 kB │ gzip:   2.16 kB
+.cloudflare/output/v0/workers/default/bundle/assets/switch-GG8nnSOH.js                                                7.88 kB │ gzip:   2.52 kB
+.cloudflare/output/v0/workers/default/bundle/assets/utils-B_EOYLam.js                                                 8.23 kB │ gzip:   3.48 kB
+.cloudflare/output/v0/workers/default/bundle/assets/checkbox-Cboe6pcF.js                                              8.63 kB │ gzip:   2.63 kB
+.cloudflare/output/v0/workers/default/bundle/assets/table-of-contents-DdB4jVDs.js                                     8.96 kB │ gzip:   2.68 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sign-in-DfNadvVh.js                                               8.96 kB │ gzip:   2.39 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard-loading-state-CpyoRHfk.js                               9.00 kB │ gzip:   1.82 kB
+.cloudflare/output/v0/workers/default/bundle/assets/tabs-BqfA2ltZ.js                                                  9.31 kB │ gzip:   2.66 kB
+.cloudflare/output/v0/workers/default/bundle/assets/profile-service-CyIwrhQD.js                                       9.35 kB │ gzip:   2.69 kB
+.cloudflare/output/v0/workers/default/bundle/assets/esm-Dp-xR6WL.js                                                   9.71 kB │ gzip:   2.01 kB
+.cloudflare/output/v0/workers/default/bundle/assets/recover-Bvf6-1fC.js                                               9.73 kB │ gzip:   2.47 kB
+.cloudflare/output/v0/workers/default/bundle/assets/changelog-CI9xrROP.js                                             9.76 kB │ gzip:   2.57 kB
+.cloudflare/output/v0/workers/default/bundle/assets/start-BJl_SioD.js                                                 9.85 kB │ gzip:   2.50 kB
+.cloudflare/output/v0/workers/default/bundle/assets/docs-data-DSSjgIJt.js                                             9.92 kB │ gzip:   2.92 kB
+.cloudflare/output/v0/workers/default/bundle/assets/button-dGz2xlyx.js                                               10.92 kB │ gzip:   3.57 kB
+.cloudflare/output/v0/workers/default/bundle/assets/pricing-Cflto6QY.js                                              11.65 kB │ gzip:   3.15 kB
+.cloudflare/output/v0/workers/default/bundle/assets/blog-B758TdOC.js                                                 12.29 kB │ gzip:   3.05 kB
+.cloudflare/output/v0/workers/default/bundle/assets/createServerFn-DZL1heh1.js                                       12.38 kB │ gzip:   3.64 kB
+.cloudflare/output/v0/workers/default/bundle/assets/accordion-BIHCYVhw.js                                            12.40 kB │ gzip:   3.01 kB
+.cloudflare/output/v0/workers/default/bundle/assets/Match-vcNYP2jq.js                                                12.44 kB │ gzip:   3.16 kB
+.cloudflare/output/v0/workers/default/bundle/assets/useTranslation-elzu67-s.js                                       12.92 kB │ gzip:   3.93 kB
+.cloudflare/output/v0/workers/default/bundle/assets/blog_._slug-Cnc6gXEO.js                                          13.07 kB │ gzip:   3.26 kB
+.cloudflare/output/v0/workers/default/bundle/assets/format-CV4C0_YT.js                                               13.23 kB │ gzip:   3.47 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard-view-persistence-DgZg54iL.js                           13.54 kB │ gzip:   4.06 kB
+.cloudflare/output/v0/workers/default/bundle/assets/use-sidebar-config-C267-_qJ.js                                   13.82 kB │ gzip:   4.27 kB
+.cloudflare/output/v0/workers/default/bundle/assets/commercial-license-BXKY9vBG.js                                   13.97 kB │ gzip:   5.35 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sidebar-saIa0Rsm.js                                              13.97 kB │ gzip:   3.65 kB
+.cloudflare/output/v0/workers/default/bundle/assets/checkout-link-button-Mqqn67m2.js                                 14.25 kB │ gzip:   3.78 kB
+.cloudflare/output/v0/workers/default/bundle/assets/sign-up-Dp9BOhYT.js                                              14.37 kB │ gzip:   3.19 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-D1LUqlIp.js                                                 14.70 kB │ gzip:   4.16 kB
+.cloudflare/output/v0/workers/default/bundle/assets/tech-stack-icons-B_zlv4z6.js                                     15.45 kB │ gzip:   7.07 kB
+.cloudflare/output/v0/workers/default/bundle/assets/react-DEM-l9RO.js                                                15.66 kB │ gzip:   4.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/footer-BA2S_sUd.js                                               15.98 kB │ gzip:   3.75 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-BYIspk94.js                                                 17.47 kB │ gzip:   4.24 kB
+.cloudflare/output/v0/workers/default/bundle/assets/seo-DG3vSoHG.js                                                  17.65 kB │ gzip:   4.76 kB
+.cloudflare/output/v0/workers/default/bundle/assets/conditions-D3Hmp5yO.js                                           19.37 kB │ gzip:   4.75 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-CDbPSb94.js                                                 19.85 kB │ gzip:   4.58 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-etnu6Lsg.js                                                 20.06 kB │ gzip:   4.76 kB
+.cloudflare/output/v0/workers/default/bundle/assets/Trans-B3DkQix-.js                                                20.16 kB │ gzip:   6.01 kB
+.cloudflare/output/v0/workers/default/bundle/assets/server-C4chWnNy.js                                               21.44 kB │ gzip:   6.24 kB
+.cloudflare/output/v0/workers/default/bundle/assets/contact-DTl9is77.js                                              21.56 kB │ gzip:   4.78 kB
+.cloudflare/output/v0/workers/default/bundle/assets/open-graph-config-Bdx6RNz1.js                                    22.05 kB │ gzip:   5.78 kB
+.cloudflare/output/v0/workers/default/bundle/assets/_tanstack-start-manifest_v-Dg3aJ1J0.js                           23.77 kB │ gzip:   3.97 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.settings.connections-Bm4mW0Ks.js                       23.87 kB │ gzip:   2.83 kB
+.cloudflare/output/v0/workers/default/bundle/assets/FloatingTanStackRouterDevtools-CqogiFob-CG9R8dHE.js              25.55 kB │ gzip:   5.88 kB
+.cloudflare/output/v0/workers/default/bundle/assets/tooltip-C09tUjK4.js                                              29.97 kB │ gzip:   7.23 kB
+.cloudflare/output/v0/workers/default/bundle/assets/react-Cbbr95pR.js                                                32.37 kB │ gzip:   7.08 kB
+.cloudflare/output/v0/workers/default/bundle/assets/customizer-state-BpH38lpT.js                                     33.56 kB │ gzip:   9.55 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.settings.billing-DPMfEMUM.js                           33.81 kB │ gzip:   7.12 kB
+.cloudflare/output/v0/workers/default/bundle/assets/es2015-DZ8HgDPc.js                                               35.04 kB │ gzip:   9.48 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.settings.notifications-GSANJXHP.js                     35.88 kB │ gzip:   3.55 kB
+.cloudflare/output/v0/workers/default/bundle/assets/auth-client-BrnlGC_9.js                                          39.28 kB │ gzip:  10.52 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard-hiwPWfc9.js                                            39.35 kB │ gzip:  10.87 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.apps.users-CTkoTQ3I.js                                 44.70 kB │ gzip:   7.75 kB
+.cloudflare/output/v0/workers/default/bundle/assets/guides-page-BbL7iBvf.js                                          44.87 kB │ gzip:  11.21 kB
+.cloudflare/output/v0/workers/default/bundle/assets/default-query-compiler-C98ZoWgc.js                               45.32 kB │ gzip:   7.94 kB
+.cloudflare/output/v0/workers/default/bundle/assets/UCKGINXI-Z59V1G4-.js                                             47.14 kB │ gzip:  13.65 kB
+.cloudflare/output/v0/workers/default/bundle/assets/main-D1peyqD-.js                                                 48.05 kB │ gzip:   8.49 kB
+.cloudflare/output/v0/workers/default/bundle/assets/select-CTXJwBr9.js                                               50.62 kB │ gzip:  10.99 kB
+.cloudflare/output/v0/workers/default/bundle/assets/context-De2EB1AA-DjZ8CnEk.js                                     52.73 kB │ gzip:  13.98 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.apps.tasks-R6Mq6CCN.js                                 54.76 kB │ gzip:   9.35 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dropdown-menu-fbLdN2fS.js                                        56.67 kB │ gzip:  10.75 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.apps.calendar-D5a6b8oe.js                              58.73 kB │ gzip:  11.44 kB
+.cloudflare/output/v0/workers/default/bundle/assets/2026-10-09-DDpN70pV.js                                           59.40 kB │ gzip:  10.71 kB
+.cloudflare/output/v0/workers/default/bundle/assets/routes-D3sHzV9Z.js                                               61.63 kB │ gzip:  11.82 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.apps.chat-DeD7n9IW.js                                  63.40 kB │ gzip:  12.03 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.settings.account-C9G3Taf7.js                           67.24 kB │ gzip:  11.41 kB
+.cloudflare/output/v0/workers/default/bundle/assets/BaseTanStackRouterDevtoolsPanel-B-iktbLX-Duwy57sx.js             70.81 kB │ gzip:  16.34 kB
+.cloudflare/output/v0/workers/default/bundle/assets/showcase-variant-B1SBmmco.js                                     70.83 kB │ gzip:  13.96 kB
+.cloudflare/output/v0/workers/default/bundle/assets/factory-DHvjH8Zw.js                                              71.09 kB │ gzip:  15.15 kB
+.cloudflare/output/v0/workers/default/bundle/assets/isSameYear-Dca4223i.js                                           71.44 kB │ gzip:  12.98 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-BoDzCx1J.js                                                 75.78 kB │ gzip:  17.92 kB
+.cloudflare/output/v0/workers/default/bundle/assets/navbar-rWjfvsb-.js                                               77.82 kB │ gzip:  16.02 kB
+.cloudflare/output/v0/workers/default/bundle/assets/instance-DbKBfONA.js                                             79.82 kB │ gzip:  20.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/ai-BdQgUblJ.js                                                   83.33 kB │ gzip:  13.30 kB
+.cloudflare/output/v0/workers/default/bundle/assets/utils-CA4Vl8tQ.js                                                88.31 kB │ gzip:  15.77 kB
+.cloudflare/output/v0/workers/default/bundle/assets/form-2HBoQi6e.js                                                 88.44 kB │ gzip:  21.08 kB
+.cloudflare/output/v0/workers/default/bundle/assets/manifest-C8MQGWnq.js                                            112.54 kB │ gzip:  27.45 kB
+.cloudflare/output/v0/workers/default/bundle/assets/lib-DzLCwhLU.js                                                 112.82 kB │ gzip:  21.73 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.apps.mail-DLKYM7_j.js                                 120.46 kB │ gzip:  28.62 kB
+.cloudflare/output/v0/workers/default/bundle/assets/theme-data-d2oNNh85.js                                          122.53 kB │ gzip:  14.70 kB
+.cloudflare/output/v0/workers/default/bundle/assets/use-auth-session-D3oxt4qK.js                                    123.35 kB │ gzip:  32.07 kB
+.cloudflare/output/v0/workers/default/bundle/assets/server-Beo9k9z1.js                                              140.21 kB │ gzip:  27.81 kB
+.cloudflare/output/v0/workers/default/bundle/assets/db-B0ETo5I6.js                                                  146.85 kB │ gzip:  28.00 kB
+.cloudflare/output/v0/workers/default/bundle/assets/popover-DlyEaoHA.js                                             196.88 kB │ gzip:  37.47 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-DCETrcjT.js                                                207.43 kB │ gzip:  35.21 kB
+.cloudflare/output/v0/workers/default/bundle/assets/compiled-query-OUEp1V_F.js                                      239.59 kB │ gzip:  39.33 kB
+.cloudflare/output/v0/workers/default/bundle/assets/AQI4I75T-C68A6ac7.js                                            312.58 kB │ gzip:  73.01 kB
+.cloudflare/output/v0/workers/default/bundle/assets/router-rkRpjfAx.js                                              355.37 kB │ gzip:  57.55 kB
+.cloudflare/output/v0/workers/default/bundle/assets/desktop-ui-stage-D91umSg0.js                                    401.05 kB │ gzip: 101.41 kB
+.cloudflare/output/v0/workers/default/bundle/assets/auth-_gUkc_DK.js                                                691.05 kB │ gzip: 153.65 kB
+.cloudflare/output/v0/workers/default/bundle/index.js                                                               778.11 kB │ gzip: 171.40 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dist-ozTphuuQ.js                                                811.32 kB │ gzip: 142.25 kB
+.cloudflare/output/v0/workers/default/bundle/assets/dashboard.index-DdN2zlx4.js                                   1,044.94 kB │ gzip: 222.09 kB
+
+✓ built in 1.01s
+[prerender] Prerendering pages...
+[prerender] Concurrency: 2
+[prerender] Crawling: /
+[prerender] Crawling: /about/
+✨ Parsed 3 valid header rules.
+GET / 200 OK (42ms)
+[prerender] Crawling: /contact/
+GET /about/ 200 OK (15ms)
+[prerender] Crawling: /pricing/
+GET /contact/ 200 OK (7ms)
+[prerender] Crawling: /team/
+GET /pricing/ 200 OK (9ms)
+[prerender] Crawling: /changelog/
+GET /team/ 200 OK (6ms)
+[prerender] Crawling: /privacy/
+GET /changelog/ 200 OK (10ms)
+[prerender] Crawling: /terms/
+GET /privacy/ 200 OK (5ms)
+[prerender] Crawling: /commercial-license/
+GET /terms/ 200 OK (4ms)
+[prerender] Crawling: /service/
+GET /commercial-license/ 200 OK (4ms)
+[prerender] Crawling: /blog/
+GET /service/ 200 OK (4ms)
+[prerender] Crawling: /ai/
+GET /blog/ 200 OK (5ms)
+[prerender] Crawling: /blog/cloudflare-turnstile-tanstack-start-contact-form/
+GET /ai/ 200 OK (8ms)
+[prerender] Crawling: /blog/customizing-your-saas-template/
+GET /blog/cloudflare-turnstile-tanstack-start-contact-form/ 200 OK (9ms)
+[prerender] Crawling: /blog/deploying-tanstack-start-to-cloudflare-workers/
+GET /blog/customizing-your-saas-template/ 200 OK (5ms)
+[prerender] Crawling: /blog/getting-started-with-tanship-saas-template/
+GET /blog/deploying-tanstack-start-to-cloudflare-workers/ 200 OK (4ms)
+[prerender] Crawling: /guides/ai/
+GET /blog/getting-started-with-tanship-saas-template/ 200 OK (4ms)
+[prerender] Crawling: /guides/animation/
+GET /guides/ai/ 200 OK (5ms)
+[prerender] Crawling: /guides/app-primitives/
+GET /guides/animation/ 200 OK (5ms)
+[prerender] Crawling: /guides/authentication/
+GET /guides/app-primitives/ 200 OK (5ms)
+[prerender] Crawling: /guides/blog/
+GET /guides/authentication/ 200 OK (6ms)
+[prerender] Crawling: /guides/changelog/
+GET /guides/blog/ 200 OK (4ms)
+[prerender] Crawling: /guides/ci-cd/
+GET /guides/changelog/ 200 OK (4ms)
+[prerender] Crawling: /guides/components/
+GET /guides/ci-cd/ 200 OK (4ms)
+[prerender] Crawling: /guides/configuration/
+GET /guides/components/ 200 OK (4ms)
+[prerender] Crawling: /guides/contact-form/
+GET /guides/configuration/ 200 OK (4ms)
+[prerender] Crawling: /guides/database/
+GET /guides/contact-form/ 200 OK (4ms)
+[prerender] Crawling: /guides/deployment/
+GET /guides/database/ 200 OK (3ms)
+[prerender] Crawling: /guides/email/
+GET /guides/deployment/ 200 OK (6ms)
+[prerender] Crawling: /guides/environment-variables/
+GET /guides/email/ 200 OK (4ms)
+[prerender] Crawling: /guides/formatting-linting/
+GET /guides/environment-variables/ 200 OK (3ms)
+[prerender] Crawling: /guides/forms/
+GET /guides/formatting-linting/ 200 OK (3ms)
+[prerender] Crawling: /guides/getting-started/
+GET /guides/forms/ 200 OK (4ms)
+[prerender] Crawling: /guides/internationalization/
+GET /guides/getting-started/ 200 OK (4ms)
+[prerender] Crawling: /guides/
+GET /guides/internationalization/ 200 OK (4ms)
+[prerender] Crawling: /guides/layout-customizer/
+GET /guides/ 200 OK (4ms)
+[prerender] Crawling: /guides/mdx-authoring/
+GET /guides/layout-customizer/ 200 OK (6ms)
+[prerender] Crawling: /guides/navigation/
+GET /guides/mdx-authoring/ 200 OK (3ms)
+[prerender] Crawling: /guides/newsletter/
+GET /guides/navigation/ 200 OK (3ms)
+[prerender] Crawling: /guides/pages-routing/
+GET /guides/newsletter/ 200 OK (3ms)
+[prerender] Crawling: /guides/payment/creem/
+GET /guides/pages-routing/ 200 OK (3ms)
+[prerender] Crawling: /guides/payment/
+GET /guides/payment/creem/ 200 OK (4ms)
+[prerender] Crawling: /guides/payment/paypal/
+GET /guides/payment/ 200 OK (3ms)
+[prerender] Crawling: /guides/payment/stripe/
+GET /guides/payment/paypal/ 200 OK (4ms)
+[prerender] Crawling: /guides/project-structure/
+GET /guides/payment/stripe/ 200 OK (6ms)
+[prerender] Crawling: /guides/quick-start/
+GET /guides/project-structure/ 200 OK (3ms)
+[prerender] Crawling: /guides/seo/
+GET /guides/quick-start/ 200 OK (3ms)
+[prerender] Crawling: /guides/testing/
+GET /guides/seo/ 200 OK (3ms)
+[prerender] Crawling: /guides/theme-customizer/
+GET /guides/testing/ 200 OK (4ms)
+[prerender] Crawling: /guides/typescript/
+GET /guides/theme-customizer/ 200 OK (4ms)
+[prerender] Crawling: /guides/typography/
+GET /guides/typescript/ 200 OK (3ms)
+[prerender] Crawling: /guides/updating/
+GET /guides/typography/ 200 OK (3ms)
+GET /guides/updating/ 200 OK (6ms)
+[prerender] Prerendered 52 pages:
+[prerender] - /
+[prerender] - /about/
+[prerender] - /contact/
+[prerender] - /pricing/
+[prerender] - /team/
+[prerender] - /changelog/
+[prerender] - /privacy/
+[prerender] - /terms/
+[prerender] - /commercial-license/
+[prerender] - /service/
+[prerender] - /blog/
+[prerender] - /ai/
+[prerender] - /blog/cloudflare-turnstile-tanstack-start-contact-form/
+[prerender] - /blog/customizing-your-saas-template/
+[prerender] - /blog/deploying-tanstack-start-to-cloudflare-workers/
+[prerender] - /blog/getting-started-with-tanship-saas-template/
+[prerender] - /guides/ai/
+[prerender] - /guides/animation/
+[prerender] - /guides/app-primitives/
+[prerender] - /guides/authentication/
+[prerender] - /guides/blog/
+[prerender] - /guides/changelog/
+[prerender] - /guides/ci-cd/
+[prerender] - /guides/components/
+[prerender] - /guides/configuration/
+[prerender] - /guides/contact-form/
+[prerender] - /guides/database/
+[prerender] - /guides/deployment/
+[prerender] - /guides/email/
+[prerender] - /guides/environment-variables/
+[prerender] - /guides/formatting-linting/
+[prerender] - /guides/forms/
+[prerender] - /guides/getting-started/
+[prerender] - /guides/internationalization/
+[prerender] - /guides/
+[prerender] - /guides/layout-customizer/
+[prerender] - /guides/mdx-authoring/
+[prerender] - /guides/navigation/
+[prerender] - /guides/newsletter/
+[prerender] - /guides/pages-routing/
+[prerender] - /guides/payment/creem/
+[prerender] - /guides/payment/
+[prerender] - /guides/payment/paypal/
+[prerender] - /guides/payment/stripe/
+[prerender] - /guides/project-structure/
+[prerender] - /guides/quick-start/
+[prerender] - /guides/seo/
+[prerender] - /guides/testing/
+[prerender] - /guides/theme-customizer/
+[prerender] - /guides/typescript/
+[prerender] - /guides/typography/
+[prerender] - /guides/updating/
+├  Deploy
+│  ð Building list of assets...
+│  ✨ Read 525 files from the assets directory /private/tmp/tanship-e2e-r1/e2e-a1-1010/.cloudflare/output/v0/workers/default/assets
+│  ð Starting asset upload...
+│  ð Found 459 new or modified static assets to upload. Proceeding with upload...
+│  + /assets/root-DLTE-HSj.js
+│  + /assets/A767CXXU-D112plhC.js
+│  + /assets/check-BBBDgYJf.js
+│  + /assets/chevron-left-CsWVfEDO.js
+│  + /assets/plus-DqQpumVG.js
+│  + /assets/search-D_rfzCv7.js
+│  + /assets/matchContext-TpPmCRW2.js
+│  + /assets/reveal-BYlEDmPB.js
+│  + /assets/dist-C1SMdzL2.js
+│  + /assets/upload-BPP1KdM3.js
+│  + /assets/mic-fo_x8tqa.js
+│  + /assets/database-TewjytD4.js
+│  + /assets/eye-BZ5pv_D4.js
+│  + /assets/zap-Db9kE9HQ.js
+│  + /assets/pencil-Dbw2dNDx.js
+│  + /assets/bell-CT2JubRl.js
+│  + /assets/use-global-theme-config-Ri6Al4Mg.js
+│  + /assets/_-DUi-Zcnu.js
+│  + /assets/success-Y_MlNEi5.js
+│  + /assets/file-text-CcYntNg4.js
+│  + /assets/locales-C0fqHbv1.js
+│  + /assets/session-Dno1Xi6F.js
+│  + /assets/qss-JC7fkHHg.js
+│  + /assets/components-ImTjXuIK.js
+│  + /assets/forms-CPYkXBiB.js
+│  + /assets/animation-BrwLyyRd.js
+│  + /assets/ci-cd-Ccmw_hiG.js
+│  + /assets/app-primitives-CZTv8uOj.js
+│  + /assets/project-structure-CeBWh9fq.js
+│  + /assets/configuration-DfynR9nH.js
+│  + /assets/authentication-D2lA2wNH.js
+│  + /assets/paypal-B2fq-t6B.js
+│  + /assets/seo-BkzDwtOM.js
+│  + /assets/loading-spinner-C61yGe18.js
+│  + /assets/internationalization-XXBAIDxO.js
+│  + /assets/card-decorator-BvM5Yknp.js
+│  + /assets/twitter-C5X7DeIZ.js
+│  + /assets/useMatch-D5gFgKdY.js
+│  + /assets/label-DukyIftN.js
+│  + /assets/auth-error-B1WQJ5-c.js
+│  + /assets/check-email-1y-X6e7Z.js
+│  + /assets/search-dialog-BP80BXEZ.js
+│  + /assets/preload-helper-CZgWQFsJ.js
+│  + /assets/color-picker-BX2y3Oe6.js
+│  + /assets/blog-card-jP-e7PWU.js
+│  + /assets/chrome-BYiryJ78.js
+│  + /assets/goober.modern-Bnjo67M2.js
+│  + /assets/useSelector-C-BrvMZH.js
+│  + /assets/dist-C5az1qvD.js
+│  + /assets/sheet-BMBU2E0y.js
+│  + /assets/terms-Ctf_VFrW.js
+│  + /avatar/ship-tanstack.webp
+│  + /assets/about-wLPkbR8f.js
+│  + /assets/team-data-iPIfT3U2.js
+│  + /assets/esm-ByXmcSqk.js
+│  + /assets/checkout-status-page-BUcV3jIF.js
+│  + /avatar/toy-palm-chair.webp
+│  + /assets/team-DHjFaJ2W.js
+│  + /assets/unsubscribe-Bg0Oe1Kq.js
+│  + /assets/switch-7MSNnLaY.js
+│  + /fonts/smiley-sans-license.txt
+│  + /assets/esm-meVpVuNB.js
+│  + /assets/seo-D6Q2u9lk.js
+│  + /assets/common-gVOkaIAr.js
+│  + /assets/pricing-CaK6iWQM.js
+│  + /assets/start-CCXIntfe.js
+│  + /logo/logo-color-day.webp
+│  + /assets/checkout-link-button-CHR2_xWa.js
+│  + /assets/dist-CziKykj1.js
+│  + /favicon.ico
+│  + /assets/dist-Bz7bI3b4.js
+│  + /assets/sidebar-C5iStbhY.js
+│  + /assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2
+│  + /assets/sometype-mono-latin-ext-wght-normal-DmpdmRO1.woff2
+│  + /fonts/inter-greek-ext.woff2
+│  + /assets/isSameYear-LOtRYDiZ.js
+│  + /assets/es2015-0Nqu_CYy.js
+│  + /assets/react-BkBZRuXZ.js
+│  + /assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2
+│  + /assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2
+│  + /assets/dashboard.settings.billing-B5iSplZr.js
+│  + /assets/blog-data-CpC6ndNT.js
+│  + /assets/public-sans-latin-ext-wght-normal-MQgHevqp.woff2
+│  + /assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2
+│  + /logo/logo-color-night-96x96.png
+│  + /assets/roboto-slab-latin-ext-wght-normal-DFXT9gkm.woff2
+│  + /assets/select-BsCn6gum.js
+│  + /assets/geist-mono-latin-wght-normal-XN7g48iV.woff2
+│  + /assets/guides-page-dtocnumC.js
+│  + /assets/context-De2EB1AA-DwYrw3q9.js
+│  + /fonts/inter-cyrillic-ext.woff2
+│  + /assets/utils-B9URw_CD.js
+│  + /assets/source-sans-3-latin-wght-normal-BqRLTx4X.woff2
+│  + /assets/geist-latin-wght-normal-BgDaEnEv.woff2
+│  + /assets/dashboard.apps.tasks-BWLKzwrI.js
+│  + /assets/ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2
+│  + /assets/raleway-latin-ext-wght-normal-CwtNDoQR.woff2
+│  + /assets/dashboard.settings.account-DC1gZGAP.js
+│  + /assets/source-code-pro-latin-ext-wght-normal-0UZNSh4u.woff2
+│  + /assets/form-DnMjRWsd.js
+│     (truncating changed assets log, set `WRANGLER_LOG=debug` environment variable to see full diff)
+│  Uploaded 153 of 459 assets
+│  Uploaded 306 of 459 assets
+│  Uploaded 459 of 459 assets
+│  ✨ Success! Uploaded 459 files (1 already uploaded) (6.34 sec)
+│
+│  Total Upload: 8505.42 KiB / gzip: 1757.62 KiB
+│  Worker Startup Time: 16 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                                Resource                  
+│  env.DB (e2e-a1-1010)                                                                   D1 Database               
+│  env.ASSETS_R2 (e2e-a1-1010-assets)                                                     R2 Bucket                 
+│  env.AI                                                                                 AI                        
+│  env.ASSETS                                                                             Assets                    
+│  env.NODE_ENV ("production")                                                            Environment Variable      
+│  env.VITE_AHREFS_ANALYTICS_KEY ("")                                                     Environment Variable      
+│  env.VITE_BASE_URL ("https://e2e-a1-1010.pang3fan.workers....")                         Environment Variable      
+│  env.VITE_GA_MEASUREMENT_ID ("")                                                        Environment Variable      
+│  env.VITE_CLARITY_PROJECT_ID ("")                                                       Environment Variable      
+│  env.VITE_CHATWOOT_BASE_URL ("https://app.chatwoot.com")                                Environment Variable      
+│  env.VITE_CHATWOOT_WEBSITE_TOKEN ("pending-d4d01c14907c")                               Environment Variable      
+│  env.PAYMENT_PROVIDER ("creem")                                                         Environment Variable      
+│  env.CREEM_MODE ("test")                                                                Environment Variable      
+│  env.CREEM_PRODUCT_PRO_MONTHLY_ID ("pending-e2e-creteem-pro-monthly-0001")              Environment Variable      
+│  env.CREEM_PRODUCT_PRO_YEARLY_ID ("pending-e2e-creteem-pro-yearly-0001")                Environment Variable      
+│  env.CREEM_PRODUCT_LIFETIME_ID ("pending-e2e-creteem-lifetime-0001")                    Environment Variable      
+│  env.STRIPE_PRICE_PRO_MONTHLY_ID ("pending-67b04d945125")                               Environment Variable      
+│  env.STRIPE_PRICE_PRO_YEARLY_ID ("pending-ebb80de058c8")                                Environment Variable      
+│  env.STRIPE_PRICE_LIFETIME_ID ("pending-12c0ff1222e3")                                  Environment Variable      
+│  env.PAYPAL_MODE ("sandbox")                                                            Environment Variable      
+│  env.PAYPAL_CLIENT_ID ("pending-60e59a88e7dc")                                          Environment Variable      
+│  env.PAYPAL_WEBHOOK_ID ("pending-c42893ed170e")                                         Environment Variable      
+│  env.PAYPAL_PLAN_PRO_MONTHLY_ID ("pending-1353ff784895")                                Environment Variable      
+│  env.PAYPAL_PLAN_PRO_YEARLY_ID ("pending-214eb427d95f")                                 Environment Variable      
+│  env.GOOGLE_CLIENT_ID ("")                                                              Environment Variable      
+│  env.VITE_GOOGLE_CLIENT_ID ("")                                                         Environment Variable      
+│  env.RESEND_FROM_EMAIL ("TanShip <noreply@example.com>")                                Environment Variable      
+│  env.CONTACT_TO_EMAIL ("smoke@example.com")                                             Environment Variable      
+│  env.VITE_TURNSTILE_SITE_KEY ("pending-8f0378e3a8c3")                                   Environment Variable      
+│  env.VITE_ENABLE_TWITTER_TESTIMONIALS ("false")                                         Environment Variable      
+│  env.VITE_TESTIMONIAL_TWEET_IDS ("2059633667815997696,20746940282481382...")            Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                                    Environment Variable      
+│  env.NEWSLETTER_TOKEN_SECRET ("(hidden)")                                               Environment Variable      
+│  env.CONTACT_FORM_SECRET ("(hidden)")                                                   Environment Variable      
+│  env.TURNSTILE_SECRET_KEY ("(hidden)")                                                  Environment Variable      
+│  env.RESEND_API_KEY ("(hidden)")                                                        Environment Variable      
+│  env.GOOGLE_CLIENT_SECRET ("(hidden)")                                                  Environment Variable      
+│  env.CREEM_API_KEY ("(hidden)")                                                         Environment Variable      
+│  env.CREEM_WEBHOOK_SECRET ("(hidden)")                                                  Environment Variable      
+│  env.STRIPE_SECRET_KEY ("(hidden)")                                                     Environment Variable      
+│  env.STRIPE_WEBHOOK_SECRET ("(hidden)")                                                 Environment Variable      
+│  env.PAYPAL_CLIENT_SECRET ("(hidden)")                                                  Environment Variable      
+│
+│  Uploaded e2e-a1-1010 (13.63 sec)
+│  Deployed e2e-a1-1010 triggers (0.80 sec)
+│    https://e2e-a1-1010.pang3fan.workers.dev
+│  Current Version ID: c1007bd1-c947-41b0-8c0e-1a26a47dd564
+│
+◆  Deploy complete
+[90m│[39m
+[32m◇[39m  Deploy finished; verifying the origin…
+[90m│[39m
+[32m◇[39m  Origin is live (404 on attempt 1).
+[90m│[39m
+[32m◇[39m  Committed the initialized project.
+[90m│[39m
+[32m◇[39m  Created the private GitHub repository.
+[90m│[39m
+[32m◇[39m  Private repo ready: https://github.com/pang3fan-creator/e2e-a1-1010
+[90m│[39m
+[32m◇[39m
+[90m│[39m  ════════════════════════════════════════════════════════
+[90m│[39m   TANSHIP CLI — done. Project summary
+[90m│[39m  ════════════════════════════════════════════════════════
+[90m│[39m
+[90m│[39m  Site              https://e2e-a1-1010.pang3fan.workers.dev
+[90m│[39m  GitHub repo       https://github.com/pang3fan-creator/e2e-a1-1010 (private, upstream → TANSHIP-app/tanship_template_1)
+[90m│[39m
+[90m│[39m  Cloudflare resources created
+[90m│[39m    D1 database     e2e-a1-1010 (c51cb4a5-3711-4d10-9e05-906aa84858bf)
+[90m│[39m    R2 bucket       e2e-a1-1010-assets
+[90m│[39m    Worker          e2e-a1-1010
+[90m│[39m
+[90m│[39m  Local dev
+[90m│[39m    cd e2e-a1-1010
+[90m│[39m    pnpm dev
+[90m│[39m
+[90m│[39m  ────────────────────────────────────────────────────────
+[90m│[39m  Action checklist (real values to fill in)
+[90m│[39m  ────────────────────────────────────────────────────────
+[90m│[39m  1. Turnstile — .env keys VITE_TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY currently hold neutral placeholders.
+[90m│[39m     Create real widget keys for your deployed hostname, then rerun:
+[90m│[39m       pnpm cloudflare:sync-env && pnpm deploy:production
+[90m│[39m  2. Chatwoot — .env key VITE_CHATWOOT_WEBSITE_TOKEN holds a neutral placeholder.
+[90m│[39m     Create a Website Inbox at https://app.chatwoot.com, paste the token, then rerun the two commands above.
+[90m│[39m  3. RESEND_FROM_EMAIL — currently "TanShip <noreply@example.com>". It passes validation but cannot send mail;
+[90m│[39m     replace it with a verified sender address, then rerun the two commands above.
+[90m│[39m  4. Creem products — switch CREEM_MODE to live only after creating real products; webhook secret comes from your Creem dashboard.
+[90m│[39m  5. Google sign-in — disabled (GOOGLE_CLIENT_ID/SECRET left empty). To enable later, fill both plus VITE_GOOGLE_CLIENT_ID and redeploy.
+[90m│[39m
+[90m│[39m  ────────────────────────────────────────────────────────
+[90m│[39m  Operations cheat-sheet
+[90m│[39m  ────────────────────────────────────────────────────────
+[90m│[39m  Remote schema migration (after .env changes)
+[90m│[39m    pnpm db:migrate:remote
+[90m│[39m  Upgrades (template updates)
+[90m│[39m    git fetch upstream && git merge upstream/main (resolve conflicts yourself; the CLI never touches upgrades)
+[90m│[39m  Logs on demand
+[90m│[39m    npx wrangler tail e2e-a1-1010
+[90m│[39m  Teardown (manual — the CLI does not delete resources; non-interactive cf needs --force and you must check the output, "Aborted." + exit 0 is a trap)
+[90m│[39m    cf d1 delete e2e-a1-1010 --force ; cf r2 bucket delete e2e-a1-1010-assets --force
+[90m│[39m    cf workers delete e2e-a1-1010 --force
+[90m│[39m    gh repo delete pang3fan-creator/e2e-a1-1010 --yes   (requires delete_repo scope)
+[90m│[39m
+[90m│[39m  State: <project>/.tanship/state.json holds progress + non-secret answers only.
+[90m│[39m  ════════════════════════════════════════════════════════
+[90m│[39m
+[90m└[39m  All steps finished. See the report above.
+
+
+E2E_R1_RESUME_DONE

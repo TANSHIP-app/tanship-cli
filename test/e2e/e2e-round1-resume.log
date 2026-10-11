@@ -1,0 +1,88 @@
+spawn node /Volumes/workspace/1-MyProject/tanship-cli/dist/index.js create --resume --resume-dir . --answers /tmp/tanship-e2e-r1/e2e-r1-answers.json
+[90m┌[39m  tanship — bootstrap a TANSHIP project
+[90m│[39m
+[32m◇[39m  Resuming at step 6 (env) for project /private/tmp/tanship-e2e-r1/e2e-a1-1010
+[90m│[39m
+[32m◇[39m  Answers loaded from file (replayable resume mode).
+[90m│[39m
+[32m◇[39m  .env generated (secrets stay on this machine; the file is gitignored).
+[90m│[39m
+[32m◇[39m  cloudflare.vars.json synced from .env.
+[90m│[39m
+[32m◇[39m  Applying D1 migrations (local)…
+? About to apply 8 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+  Using fallback value in non-interactive context: yes
+[
+  {
+    "name": "0000_auth_core.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0001_payment_core.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0002_payment_cancellation.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0003_newsletter.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0004_contact_form.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0005_ai_credits.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0006_user_profile.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0007_account_cleanup.sql",
+    "status": "✅"
+  }
+]
+[90m│[39m
+[32m◇[39m  Applying D1 migrations (remote)…
+cf d1 migrations apply <database>
+
+Apply any unapplied D1 migrations
+
+Positionals
+  database  D1 database ID                                   [string] [required]
+
+Global flags
+  -q, --quiet       Suppress non-essential output     [boolean] [default: false]
+  -z, --zone        Zone ID or domain name (overrides CLOUDFLARE_ZONE_ID)
+                                                                        [string]
+      --profile     Use a specific auth profile                         [string]
+  -m, --mode        Mode used to evaluate project configuration         [string]
+      --local       Use local resource simulations    [boolean] [default: false]
+      --persist-to  Directory holding local persisted state (default:
+                    ~/.config/cloudflare/state)                         [string]
+  -h, --help        Show help                                          [boolean]
+  -v, --version     Show version number                                [boolean]
+
+Options
+      --dir      Directory containing migration files (default: ./migrations)
+                                                                        [string]
+      --pattern  Glob for discovering migration files under --dir. Defaults to
+                 "<dir>/*.sql"; Drizzle's nested layout uses
+                 "<dir>/*/migration.sql"                                [string]
+      --table    Table recording applied migrations
+                                             [string] [default: "d1_migrations"]
+
+┌ Error
+│ Unknown argument: remote
+└
+[90m│[39m
+[31m■[39m  D1 migrations (remote) ended without a completion marker (exited-without-completion-marker). Inspect the output above, then rerun with --resume.
+[90m│[39m
+[34m●[39m  Interrupted at step 7 (migrate). Progress was saved; rerun `npx tanship-cli create --resume` after fixing the problem.
+
+RESUME_FAIL

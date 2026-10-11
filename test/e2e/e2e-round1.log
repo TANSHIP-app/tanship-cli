@@ -1,0 +1,73 @@
+spawn node /Volumes/workspace/1-MyProject/tanship-cli/dist/index.js create --answers /tmp/tanship-e2e-r1/e2e-r1-answers.json
+[90m┌[39m  tanship — bootstrap a TANSHIP project
+[90m│[39m
+[32m◇[39m  ✔ node
+[90m│[39m
+[32m◇[39m  ✔ pnpm
+[90m│[39m
+[32m◇[39m  ✔ git
+[90m│[39m
+[32m◇[39m  ✔ gh auth
+[90m│[39m
+[32m◇[39m  ✔ CLOUDFLARE_API_TOKEN
+[90m│[39m
+[32m◇[39m  ✔ CLOUDFLARE_ACCOUNT_ID
+[90m│[39m
+[32m◇[39m  Answers loaded from file (replayable automation mode).
+[90m│[39m
+[32m◇[39m  Overview — everything below gets created/changed after you confirm:
+[90m│[39m    Directory        ./e2e-a1-1010
+[90m│[39m    Template         TANSHIP-app/tanship_template_1 → remote renamed to upstream
+[90m│[39m    Cloudflare D1    e2e-a1-1010
+[90m│[39m    Cloudflare R2    e2e-a1-1010-assets (globally unique name!)
+[90m│[39m    Worker           e2e-a1-1010
+[90m│[39m    Site origin      <origin after resource creation>
+[90m│[39m    GitHub           pang3fan-creator/e2e-a1-1010 (PRIVATE)
+[90m│[39m    Payments         creem
+[90m│[39m                     CREEM_API_KEY = (hidden)
+[90m│[39m                     CREEM_WEBHOOK_SECRET = (hidden)
+[90m│[39m                     CREEM_PRODUCT_PRO_MONTHLY_ID = (hidden)
+[90m│[39m                     CREEM_PRODUCT_PRO_YEARLY_ID = (hidden)
+[90m│[39m                     CREEM_PRODUCT_LIFETIME_ID = (hidden)
+[90m│[39m    Google sign-in   disabled (button hidden; values left empty)
+[90m│[39m    Turnstile/Chatwoot   neutral placeholders → action checklist at the end
+[90m│[39m    Secrets          3 generated (≥32 chars, mutually distinct) + pasted keys → .env only; never in state.json, never printed
+[90m│[39m    Migration        local schema then remote D1 migration (the command that never exits → handled)
+[90m│[39m    Then             13-file identity rewrite + residue scan → .env + sync → deploy → private repo push
+[?25l[90m│[39m
+[36m◆[39m  Create everything above now?
+[36m│[39m  [32m●[39m Yes [2m/[22m [2m○[22m [2mNo[22m
+[36m└[39m
+[999D[4A[1B[J[32m◇[39m  Create everything above now?
+[90m│[39m  [2mYes[22m
+[?25h[90m│[39m
+[32m◇[39m  Cloned TANSHIP-app/tanship_template_1 → ./e2e-a1-1010
+[90m│[39m
+[32m◇[39m  Remote 'origin' renamed to 'upstream' (origin is reserved for the customer repo).
+[90m│[39m
+[32m◇[39m  Installing dependencies (this can take a few minutes)…
+[90m│[39m
+[32m◇[39m  Wrote cloudflare.vars.json placeholder {} (fresh-clone guard).
+[90m│[39m
+[32m◇[39m  Creating D1 database "e2e-a1-1010"…
+[90m│[39m
+[32m◇[39m  D1 created: e2e-a1-1010 (c51cb4a5-3711-4d10-9e05-906aa84858bf)
+[90m│[39m
+[32m◇[39m  Creating R2 bucket "e2e-a1-1010-assets"…
+[90m│[39m
+[32m◇[39m  R2 bucket created: e2e-a1-1010-assets
+[90m│[39m
+[32m◇[39m  Site origin will be https://e2e-a1-1010.pang3fan.workers.dev
+[90m│[39m
+[32m◇[39m  Identity rewritten across 13 files.
+[90m│[39m
+[32m◇[39m  Residue scan clean.
+[90m│[39m
+[32m◇[39m  .env generated (secrets stay on this machine; the file is gitignored).
+[90m│[39m
+[31m■[39m  cloudflare:sync-env failed:
+[90m│[39m  $ node scripts/cloudflare-env.mjs
+[90m│[39m  Cloudflare environment sync failed:
+[90m│[39m  - GOOGLE_CLIENT_SECRET requires GOOGLE_CLIENT_ID — set the pair or leave both empty.
+[90m│[39m
+SYNC_FAILED

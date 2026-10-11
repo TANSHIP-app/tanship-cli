@@ -1,0 +1,73 @@
+spawn node /Volumes/workspace/1-MyProject/tanship-cli/dist/index.js create --resume --resume-dir . --answers /tmp/tanship-e2e-r1/e2e-r1-answers.json
+[90m┌[39m  tanship — bootstrap a TANSHIP project
+[90m│[39m
+[32m◇[39m  Resuming at step 7 (migrate) for project /private/tmp/tanship-e2e-r1/e2e-a1-1010
+[90m│[39m
+[32m◇[39m  Applying D1 migrations (local)…
+[]
+[90m│[39m
+[32m◇[39m  Applying D1 migrations (remote)…
+? About to apply 8 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+  Using fallback value in non-interactive context: yes
+[
+  {
+    "name": "0000_auth_core.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0001_payment_core.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0002_payment_cancellation.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0003_newsletter.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0004_contact_form.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0005_ai_credits.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0006_user_profile.sql",
+    "status": "✅"
+  },
+  {
+    "name": "0007_account_cleanup.sql",
+    "status": "✅"
+  }
+]
+[90m│[39m
+[32m◇[39m  D1 migrations applied locally and remotely.
+[90m│[39m
+[32m◇[39m  Running the first production deployment…
+[90m│[39m
+[31m■[39m  pnpm deploy:production failed (exit 1).
+[90m│[39m  Output tail:
+[90m│[39m  bles/
+[90m│[39m  [prerender] - /guides/formatting-linting/
+[90m│[39m  [prerender] - /guides/forms/
+[90m│[39m  [prerender] - /guides/getting-started/
+[90m│[39m  [prerender] - /guides/internationalization/
+[90m│[39m  [prerender] - /guides/
+[90m│[39m  [prerender] - /guides/layout-customizer/
+[90m│[39m  [prerender] - /guides/mdx-authoring/
+[90m│[39m  [prerender] - /guides/navigation/
+[90m│[39m  [prerender] - /guides/newsletter/
+[90m│[39m  [prerender] - /guides/pages-routing/
+[90m│[39m  [prerender] - /guides/payment/creem/
+[90m│[39m  [prerender] - /guides/payment/
+[90m│[39m  [prerender] - /guides/payment/paypal/
+[90m│[39m  [prerender] - /guides/payment/stripe/
+[90m│[39m  [prerender] - /guides/project-structure/
+[90m│[39m  [prerender] - /guides/quick-start/
+[90m│[39m  [prerender] - /guides/seo/
+[90m│[39m  [prerend
+RESUME_FAIL
