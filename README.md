@@ -75,7 +75,7 @@ Changing any of these in the template means a CLI release:
 - Template repo: `TANSHIP-app/tanship_template_1` (`gh repo clone`, HTTPS)
 - Script names: `cloudflare:sync-env`, `deploy:check`, `deploy:production`, `db:migrate:local`, `db:migrate:remote`, `build`
 - Env names (full list from `.env.example`):
-  - public: `VITE_*`, `PAYMENT_PROVIDER`, `CREEM_MODE`, `CREEM_PRODUCT_*_ID`, `STRIPE_PRICE_*_ID`, `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_PLAN_*_ID`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `VITE_TURNSTILE_SITE_KEY`, `VITE_ENABLE_TWITTER_TESTIMONIALS`, `VITE_TESTIMONIAL_TWEET_IDS`
+  - public: `VITE_*`, `PAYMENT_PROVIDER`, `CREEM_MODE`, `CREEM_PRODUCT_*_ID`, `STRIPE_PRICE_*_ID`, `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_PLAN_*_ID`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `VITE_TURNSTILE_SITE_KEY`, `VITE_ENABLE_TWITTER_TESTIMONIALS`, `VITE_TESTIMONIAL_TWEET_IDS`, `ADMIN_EMAILS`
   - secrets: `BETTER_AUTH_SECRET`, `NEWSLETTER_TOKEN_SECRET`, `CONTACT_FORM_SECRET`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `GOOGLE_CLIENT_SECRET`, `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_SECRET`
   - tooling: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`
 - Config structure: `cloudflare.vars.json` (local-only, imported by `cloudflare.config.ts`), D1 binding under `worker.env.DB` (`name`, `id`), R2 binding `ASSETS_R2` (`name`)

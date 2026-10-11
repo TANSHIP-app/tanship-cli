@@ -149,6 +149,7 @@ pnpm cloudflare:sync-env && pnpm deploy:production
 | `VITE_CHATWOOT_WEBSITE_TOKEN` | app.chatwoot.com 建 Website Inbox 后粘贴 |
 | `RESEND_FROM_EMAIL` | 默认 `noreply@example.com` 只过校验不发邮件 |
 | `CREEM_MODE` / 支付产品 id | 既是占位值也过校验，真实产出时替换即可 |
+| `ADMIN_EMAILS` | 管理后台 bootstrap 白名单（public、可选）。CLI 默认留空 = 通道关闭；管理员改走远程 D1 手动授予，或在 `.env` 里填逗号分隔邮箱后跑上面两条命令 |
 
 日常运维：
 

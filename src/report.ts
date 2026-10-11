@@ -58,6 +58,7 @@ export function buildReport(input: ReportInput): string {
   if (!answers.googleEnabled) {
     lines.push('5. Google sign-in — disabled (GOOGLE_CLIENT_ID/SECRET left empty). To enable later, fill both plus VITE_GOOGLE_CLIENT_ID and redeploy.')
   }
+  lines.push('6. Admin console — bootstrap allowlist is OFF (ADMIN_EMAILS is empty). Grant admins by hand in the remote D1, or fill ADMIN_EMAILS in .env (comma-separated emails) and rerun the two commands above.')
   lines.push('')
 
   lines.push('────────────────────────────────────────────────────────')

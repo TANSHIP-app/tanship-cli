@@ -72,6 +72,28 @@ describe('final report — names only, never secret values', () => {
     expect(SECRET_NAMES).toContain('BETTER_AUTH_SECRET')
   })
 
+  it('documents the admin bootstrap allowlist state (ADMIN_EMAILS concept, no value material)', () => {
+    const report = buildReport({
+      answers: {
+        projectName: 'acme', dirName: 'acme', workerName: 'acme', dbName: 'acme', bucketName: 'acme-assets',
+        ghOwner: 'o', repoName: 'acme', provider: 'creem', googleEnabled: false,
+        contactToEmail: 'a@b.dev', resendFromEmail: 'A <noreply@example.com>',
+      },
+      origin: 'https://acme-app.sub.workers.dev',
+      repoUrl: 'https://github.com/o/acme',
+      d1Name: 'acme',
+      d1Id: 'aaaaaaaa-1111-2222-3333-444444444444',
+      bucketName: 'acme-assets',
+      hasApiTokenInEnv: true,
+    })
+    expect(report).toMatch(/ADMIN_EMAILS/)
+    expect(report).toMatch(/bootstrap/i)
+    // names only: the admin line may mention the key and no email values
+    const adminLine = report.split('\n').find((line) => line.includes('Admin console'))
+    expect(adminLine).toBeDefined()
+    expect(adminLine).not.toContain('@')
+  })
+
   it('never echoes a secret value: report contains no pasted-key material', () => {
     const report = buildReport({
       answers: {

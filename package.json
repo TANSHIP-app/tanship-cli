@@ -1,6 +1,6 @@
 {
   "name": "tanship-cli",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Bootstrap TANSHIP template projects: Cloudflare D1/R2 resources, identity rewrite, .env generation, migrations, first production deploy, and a private GitHub repo.",
   "license": "UNLICENSED",
   "type": "module",
