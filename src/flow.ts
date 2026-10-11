@@ -111,23 +111,32 @@ export async function runResumeFlow(options: FlowOptions): Promise<void> {
       // appears in Step 6) and state must stay secretless
       const { loadAnswersFile } = await import('./answers.js')
       const file = loadAnswersFile(options.answersFile)
+      // runPipeline consumes NAME fields from state.answers — merge back and
+      // persist so the documented “edit bucketName + rerun” recovery actually
+      // reaches Step 4 (OpenCode review round-2 catch: merged answers used to
+      // live only in `collected`, which the pipeline never reads)
+      state.answers = { ...state.answers, ...file.answers }
+      writeState(projectDir, state)
       collected = {
         providerInput: file.providerInput,
         resendApiKey: file.resendApiKey,
         googleInput: file.googleInput,
-        answers: { ...state.answers, ...file.answers },
+        answers: state.answers,
       }
-      log('Answers loaded from file (replayable resume mode).')
+      log('Answers loaded from file (replayable resume mode) — renamed fields persisted to state.')
     } else {
       // secrets were never written to disk yet and state must stay secretless
       // — re-paste, pre-filled with the saved answers
       log('Secrets only ever live in .env (still unwritten at this point) — paste them once more.')
       const again = await collectAnswers({ ghLogin: ghLoginFallback }, state.answers.projectName)
+      // same merge-back: interactive renames must survive the resume too
+      state.answers = { ...state.answers, ...again.answers }
+      writeState(projectDir, state)
       collected = {
         providerInput: again.providerInput,
         resendApiKey: again.resendApiKey,
         googleInput: again.googleInput,
-        answers: { ...state.answers, ...again.answers },
+        answers: state.answers,
       }
     }
   }

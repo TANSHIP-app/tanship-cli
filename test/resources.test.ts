@@ -52,6 +52,33 @@ describe('fetchSubdomain — workers.dev account subdomain', () => {
       }),
     ).rejects.toThrow(/Dashboard/)
   })
+
+  it('a non-OK HTTP status points at the token FIRST, never the Dashboard subdomain page', async () => {
+    await expect(
+      fetchSubdomain({
+        accountId: 'acc',
+        token: 'expired-token',
+        fetchImpl: (async () => ({
+          ok: false,
+          status: 403,
+          statusText: 'Forbidden',
+          json: async () => ({ success: false, result: null, errors: [{ code: 10000 }] }),
+        })) as unknown as typeof fetch,
+      }),
+    ).rejects.toThrow(/CLOUDFLARE_API_TOKEN/)
+    await expect(
+      fetchSubdomain({
+        accountId: 'acc',
+        token: 'expired-token',
+        fetchImpl: (async () => ({
+          ok: false,
+          status: 403,
+          statusText: 'Forbidden',
+          json: async () => ({ success: false, result: null }),
+        })) as unknown as typeof fetch,
+      }),
+    ).rejects.toThrow(/api-tokens/)
+  })
 })
 
 describe('ensureD1', () => {
@@ -129,6 +156,29 @@ describe('ensureR2 — the globally-unique bucket name', () => {
       ...base,
       runImpl: async (_command, args) => {
         if (args.includes('create')) return { code: 1, stdout: '', stderr: 'name taken' }
+        return { code: 0, stdout: JSON.stringify([{ name: 'someone-elses-bucket' }]), stderr: '' }
+      },
+    })
+    await expect(promise).rejects.toBeInstanceOf(R2NameTakenGlobally)
+  })
+
+  it('classifies NON-conflict failures (permissions/network) as plain errors, not rename problems', async () => {
+    const promise = ensureR2({
+      ...base,
+      runImpl: async (_command, args) => {
+        if (args.includes('create')) return { code: 1, stdout: '', stderr: 'Authentication error: code 10000, token lacks R2 permissions' }
+        return { code: 0, stdout: JSON.stringify([{ name: 'someone-elses-bucket' }]), stderr: '' }
+      },
+    })
+    await expect(promise).rejects.toThrow(/does not look like a name conflict/)
+    await expect(promise).rejects.toThrow(/scopes|network/i)
+  })
+
+  it('classifies an explicit already-exists stderr without account ownership as globally taken', async () => {
+    const promise = ensureR2({
+      ...base,
+      runImpl: async (_command, args) => {
+        if (args.includes('create')) return { code: 1, stdout: '', stderr: 'bucket e2e-abc-assets already exists in another account' }
         return { code: 0, stdout: JSON.stringify([{ name: 'someone-elses-bucket' }]), stderr: '' }
       },
     })

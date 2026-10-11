@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 
-import { PROVIDERS } from './envfile.js'
-import { assertNotBanned } from './envfile.js'
+import { PROVIDERS, assertNotBanned } from './envfile.js'
 import { TEMPLATE_IDENTITY } from './identity-core.js'
+import { isValidCliName, isValidEmail, isValidGhOwner, validateNameField } from './names.js'
 import type { Answers, Provider } from './types.js'
 
 export interface AnswersFile {
@@ -12,8 +12,8 @@ export interface AnswersFile {
   googleInput: { GOOGLE_CLIENT_ID?: string; GOOGLE_CLIENT_SECRET?: string }
 }
 
-const validName = (value: string): boolean => /^[a-z0-9][a-z0-9-]*$/.test(value)
-const validEmail = (value: string): boolean => /\S+@\S+\.\S+/.test(value)
+const validName = isValidCliName
+const validEmail = isValidEmail
 
 const REQUIRED_ANSWER_KEYS: Array<keyof Answers> = [
   'projectName', 'dirName', 'workerName', 'dbName', 'bucketName',
@@ -48,9 +48,11 @@ export function loadAnswersFile(path: string): AnswersFile {
     }
     if (typeof answers.googleEnabled !== 'boolean') errors.push('answers.googleEnabled must be boolean')
     for (const key of ['projectName', 'workerName', 'dbName', 'dirName'] as const) {
-      if (typeof answers[key] === 'string' && !validName(answers[key] as string)) errors.push(`answers.${key} must be lowercase a-z 0-9 hyphens`)
+      if (typeof answers[key] === 'string' && !validName(answers[key] as string)) errors.push(`answers.${key} must be lowercase a-z 0-9 hyphens (no leading/trailing dash, ≤63 chars)`)
     }
-    if (typeof answers.bucketName === 'string' && !validName(answers.bucketName as string)) errors.push('answers.bucketName must be lowercase a-z 0-9 hyphens')
+    if (typeof answers.bucketName === 'string' && !validName(answers.bucketName as string)) errors.push('answers.bucketName must be lowercase a-z 0-9 hyphens (no leading/trailing dash, 3–63 chars)')
+    if (typeof answers.repoName === 'string' && !validName(answers.repoName as string)) errors.push('answers.repoName must be lowercase a-z 0-9 hyphens (no leading/trailing dash, ≤63 chars)')
+    if (typeof answers.ghOwner === 'string' && !isValidGhOwner(answers.ghOwner as string)) errors.push('answers.ghOwner must be a valid GitHub user/org handle (≤39 chars, no leading/trailing dash)')
     if (typeof answers.contactToEmail === 'string' && !validEmail(answers.contactToEmail as string)) errors.push('answers.contactToEmail must be an email')
   }
 
@@ -81,6 +83,23 @@ export function loadAnswersFile(path: string): AnswersFile {
     file.googleInput = file.googleInput ?? {}
   }
 
+  // final set re-checked through the shared grid (same source as prompts)
+  if (file.answers) {
+    const grid: Array<[Parameters<typeof validateNameField>[0], string | undefined]> = [
+      ['project', file.answers.projectName],
+      ['dirName', file.answers.dirName],
+      ['worker', file.answers.workerName],
+      ['db', file.answers.dbName],
+      ['bucket', file.answers.bucketName],
+      ['ghOwner', file.answers.ghOwner],
+      ['repo', file.answers.repoName],
+      ['email', file.answers.contactToEmail],
+    ]
+    const gridErrors = grid
+      .map(([kind, value]) => validateNameField(kind, value as string | undefined))
+      .filter((value) => value !== undefined)
+    errors.push(...gridErrors.map((error) => `answers: ${error}`))
+  }
   const answerValues = (file.answers ?? {}) as unknown as Record<string, unknown>
   if (answerValues.workerName === TEMPLATE_IDENTITY.workerName || answerValues.bucketName === TEMPLATE_IDENTITY.bucketName) {
     errors.push('names must differ from the template identity (tanship-template-1 …)')

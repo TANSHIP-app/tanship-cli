@@ -1,6 +1,7 @@
 import * as p from '@clack/prompts'
 
 import { PROVIDERS } from './envfile.js'
+import { validateNameField } from './names.js'
 import type { Answers, Provider } from './types.js'
 
 export interface Collected {
@@ -35,36 +36,16 @@ export function suggestDefaults(seed?: string): { projectName: string; bucketNam
 const required = (value: string | undefined): string | undefined =>
   !value?.trim() ? 'This field is required.' : undefined
 
-const NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/
-const GH_OWNER_PATTERN = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/
+const lineValidator = (kind: Parameters<typeof validateNameField>[0]) => (value: string | undefined): string | undefined =>
+  validateNameField(kind, value)
 
-const nameValidator = (label: string) => (value: string | undefined): string | undefined => {
-  const missing = required(value)
-  if (missing) return missing
-  return NAME_PATTERN.test(value!.trim())
-    ? undefined
-    : `${label} must be lowercase letters, numbers and hyphens, starting with a letter or number (no slashes, no path escape).`
-}
-
-const projectNameValidator = nameValidator('Project name')
-const dirNameValidator = nameValidator('Directory name')
-const workerNameValidator = nameValidator('Worker name')
-const dbNameValidator = nameValidator('D1 database name')
-const bucketNameValidator = (value: string | undefined): string | undefined => {
-  const missing = required(value)
-  if (missing) return missing
-  if (!NAME_PATTERN.test(value!.trim())) return 'Bucket names must be lowercase letters, numbers and hyphens, starting with a letter or number.'
-  if (value!.trim().length < 3 || value!.trim().length > 63) return 'Bucket names must be 3–63 characters (Cloudflare R2 limit).'
-  return undefined
-}
-const repoNameValidator = nameValidator('Repository name')
-const ghOwnerValidator = (value: string | undefined): string | undefined => {
-  const missing = required(value)
-  if (missing) return missing
-  return GH_OWNER_PATTERN.test(value!.trim())
-    ? undefined
-    : 'GitHub owner must be a valid user/org handle (alphanumeric + single hyphens, ≤39 chars).'
-}
+const projectNameValidator = lineValidator('project')
+const dirNameValidator = lineValidator('dirName')
+const workerNameValidator = lineValidator('worker')
+const dbNameValidator = lineValidator('db')
+const bucketNameValidator = lineValidator('bucket')
+const repoNameValidator = lineValidator('repo')
+const ghOwnerValidator = lineValidator('ghOwner')
 
 async function askText(options: {
   message: string
@@ -215,6 +196,23 @@ export async function collectAnswers(services: CollectServices, seed?: string): 
     googleEnabled,
     contactToEmail,
     resendFromEmail,
+  }
+
+  // clack's apply-default happens after validate, so empty submits with a
+  // default never saw an inline validator — re-check the finished values here
+  const grid: Array<[Parameters<typeof validateNameField>[0], string | undefined]> = [
+    ['project', answers.projectName],
+    ['dirName', answers.dirName],
+    ['worker', answers.workerName],
+    ['db', answers.dbName],
+    ['bucket', answers.bucketName],
+    ['ghOwner', answers.ghOwner],
+    ['repo', answers.repoName],
+    ['email', answers.contactToEmail],
+  ]
+  const gridErrors = grid.map(([kind, value]) => validateNameField(kind, value)).filter((value) => value !== undefined)
+  if (gridErrors.length > 0) {
+    throw new Error(`Final answer validation failed:\n${gridErrors.map((error) => `- ${error}`).join('\n')}`)
   }
 
   return { answers, providerInput, resendApiKey, googleInput }
