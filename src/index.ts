@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { join } from 'node:path'
+
 import * as p from '@clack/prompts'
 
 import { FlowError, runCreateFlow, runResumeFlow, stepName } from './flow.js'
@@ -6,6 +8,7 @@ import { FlowError, runCreateFlow, runResumeFlow, stepName } from './flow.js'
 interface CliArgs {
   resume: boolean
   dryRun: boolean
+  resumeDir?: string
   seedName?: string
   answersFile?: string
 }
@@ -16,6 +19,9 @@ function parseArgs(argv: string[]): CliArgs {
     const arg = argv[index]
     if (arg === 'create') continue
     if (arg === '--resume' || arg === 'resume') {
+      args.resume = true
+    } else if (arg === '--resume-dir') {
+      args.resumeDir = argv[++index]
       args.resume = true
     } else if (arg === '--dry-run') {
       args.dryRun = true
@@ -39,9 +45,9 @@ function printHelp(): void {
       'tanship — bootstrap a TANSHIP template project in one guided run',
       '',
       'Usage:',
-      '  npx tanship-cli create [--name <project>] [--dry-run]   fresh bootstrap',
-      '  npx tanship-cli create --resume                          continue an interrupted run',
-      '  npx tanship-cli create --help                            this help',
+      '  npx tanship-cli create [--name <project>] [--dry-run] [--answers <file.json>]   fresh bootstrap',
+      '  npx tanship-cli create --resume [--resume-dir <dir>] [--answers <file.json>]   continue an interrupted run',
+      '  npx tanship-cli create --help                                          this help',
       '',
       'Hosts a private template clone, creates Cloudflare D1/R2, rewrites the',
       'project identity, generates .env, runs migrations, deploys once, and',
@@ -56,10 +62,10 @@ async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2))
   p.intro(args.dryRun ? 'tanship — dry run (Steps 0–1 only, zero creation)' : 'tanship — bootstrap a TANSHIP project')
 
-  const run = args.resume ? runResumeFlow : runCreateFlow
+  const run = args.resume ? (options: Parameters<typeof runCreateFlow>[0]) => runResumeFlow(options) : runCreateFlow
   try {
     await run({
-      cwd: process.cwd(),
+      cwd: args.resumeDir ? join(process.cwd(), args.resumeDir) : process.cwd(),
       seedName: args.seedName,
       dryRun: args.dryRun,
       answersFile: args.answersFile,

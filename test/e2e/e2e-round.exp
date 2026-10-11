@@ -1,0 +1,45 @@
+#!/usr/bin/env expect -f
+# E2E round driver: answers-file mode, real resources, one Confirm Enter.
+# Usage: expect e2e-round.exp <node-bin> <cli-dir> <answers-json> <work-cwd>
+set    timeout   1500
+set    stty_init { rows 50 cols 120 }
+log_user 1
+set nodeBin    [lindex $argv 0]
+set cliDir     [lindex $argv 1]
+set answers    [lindex $argv 2]
+set workCwd    [lindex $argv 3]
+
+# CLV cwd = where the project directory gets created
+cd $workCwd
+spawn $nodeBin $cliDir/dist/index.js create --answers $answers
+
+# preflight → overview → confirm
+expect {
+    -re "Create everything above now" {}
+    -re "Preflight failed" { puts "PREFLIGHT_FAILED"; exit 3 }
+    -re "answers file invalid" { puts "ANSWERS_INVALID"; exit 4 }
+    timeout { puts "NO_CONFIRM_PROMPT"; exit 1 }
+}
+after 500
+send "\r"
+
+# pipeline anywhere from ~10 to ~35 minutes; fail fast on known banners
+expect {
+    -re "Residue scan found" { puts "RESIDUE_LEFTOVER"; exit 5 }
+    -re "Identity rewrite failed" { puts "REWRITE_FAILED"; exit 5 }
+    -re "Preflight failed" { puts "DEPLOY_PREFLIGHT_FAILED"; exit 6 }
+    -re "cloudflare:sync-env failed" { puts "SYNC_FAILED"; exit 6 }
+    -re "ended without a completion marker" { puts "MIGRATION_HANG_FAIL"; exit 6 }
+    -re "pnpm deploy:production failed" { puts "DEPLOY_FAILED"; exit 6 }
+    -re "gh repo create failed" { puts "GH_CREATE_FAILED"; exit 7 }
+    -re "git push -u origin main failed" { puts "PUSH_FAILED"; exit 7 }
+    -re "All steps finished" {}
+    timeout { puts "GLOBAL_TIMEOUT"; exit 8 }
+    eof { puts "EOF_BEFORE_DONE"; exit 9 }
+}
+
+expect {
+    eof { }
+    timeout { puts "HUNG_AFTER_DONE"; exit 8 }
+}
+puts "\nE2E_ROUND_PP_OK"

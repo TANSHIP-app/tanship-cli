@@ -105,15 +105,29 @@ export async function runResumeFlow(options: FlowOptions): Promise<void> {
 
   let collected = reCollectedFor(state)
   if (state.step < STEPS.ENV) {
-    // secrets were never written to disk yet (.env appears in Step 6) and
-    // state must stay secretless — re-paste, pre-filled with the saved answers
-    log('Secrets only ever live in .env (still unwritten at this point) — paste them once more.')
-    const again = await collectAnswers({ ghLogin: ghLoginFallback }, state.answers.projectName)
-    collected = {
-      providerInput: again.providerInput,
-      resendApiKey: again.resendApiKey,
-      googleInput: again.googleInput,
-      answers: { ...state.answers, ...again.answers },
+    if (options.answersFile) {
+      // replayable resume: secrets were never written to disk yet (.env
+      // appears in Step 6) and state must stay secretless
+      const { loadAnswersFile } = await import('./answers.js')
+      const file = loadAnswersFile(options.answersFile)
+      collected = {
+        providerInput: file.providerInput,
+        resendApiKey: file.resendApiKey,
+        googleInput: file.googleInput,
+        answers: { ...state.answers, ...file.answers },
+      }
+      log('Answers loaded from file (replayable resume mode).')
+    } else {
+      // secrets were never written to disk yet and state must stay secretless
+      // — re-paste, pre-filled with the saved answers
+      log('Secrets only ever live in .env (still unwritten at this point) — paste them once more.')
+      const again = await collectAnswers({ ghLogin: ghLoginFallback }, state.answers.projectName)
+      collected = {
+        providerInput: again.providerInput,
+        resendApiKey: again.resendApiKey,
+        googleInput: again.googleInput,
+        answers: { ...state.answers, ...again.answers },
+      }
     }
   }
 

@@ -178,12 +178,14 @@ export function buildEnvUpdates(input: EnvUpdatesInput): Record<string, string> 
     updates.GOOGLE_CLIENT_SECRET = clientSecret
     updates.VITE_GOOGLE_CLIENT_ID = clientId
   } else {
-    // cf compiles every bindings.secret() into secrets.required — a missing
-    // name fails the first deploy hard (static evidence, cf beta.13). A secret
-    // must never be omitted nor empty: neutral non-empty placeholder keeps the
-    // deploy green, while the empty GOOGLE_CLIENT_ID keeps Google turned off.
+    // template-side ②: pairing check — one-sided values are rejected, so a
+    // declined Google means BOTH the public ids and the secret are empty in
+    // `.env`. The deploy-side secrets file is generated from the FULL
+    // SECRET_ENV_NAMES list (template buildSecretsContents), so the required
+    // name is never absent; whether the empty secret value survives the server
+    // is naturally verified by the first E2E round (plan watch-point).
     updates.GOOGLE_CLIENT_ID = ''
-    updates.GOOGLE_CLIENT_SECRET = 'disabled'
+    updates.GOOGLE_CLIENT_SECRET = ''
     updates.VITE_GOOGLE_CLIENT_ID = ''
   }
 
