@@ -263,6 +263,7 @@ async function runPipeline(ctx: PipelineCtx): Promise<void> {
       googleInput: ctx.collected.googleInput,
       generatedSecrets: generateSecrets(),
       cloudflareAccountId: cfEnvValues.CLOUDFLARE_ACCOUNT_ID!,
+      cloudflareApiToken: cfEnvValues.CLOUDFLARE_API_TOKEN!,
     })
     writeFileSync(join(projectDir, '.env'), renderEnv(envTemplate, updates), 'utf8')
     log('.env generated (secrets stay on this machine; the file is gitignored).')

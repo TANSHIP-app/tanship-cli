@@ -122,6 +122,10 @@ export interface EnvUpdatesInput {
   googleInput: { GOOGLE_CLIENT_ID?: string; GOOGLE_CLIENT_SECRET?: string }
   generatedSecrets: GeneratedSecrets
   cloudflareAccountId: string
+  /** shell-provided deploy token; written to .env because the template's
+   * loadDeploymentEnv lets .env values fully override process.env (an empty
+   * CLOUDFLARE_API_TOKEN line would otherwise shadow the caller's token) */
+  cloudflareApiToken: string
 }
 
 /**
@@ -140,6 +144,7 @@ export function buildEnvUpdates(input: EnvUpdatesInput): Record<string, string> 
   updates.CONTACT_TO_EMAIL = input.contactToEmail
   updates.RESEND_FROM_EMAIL = input.resendFromEmail
   updates.CLOUDFLARE_ACCOUNT_ID = input.cloudflareAccountId
+  updates.CLOUDFLARE_API_TOKEN = input.cloudflareApiToken
   updates.CLOUDFLARE_DATABASE_ID = input.identity.dbId
 
   updates.BETTER_AUTH_SECRET = input.generatedSecrets.BETTER_AUTH_SECRET

@@ -110,7 +110,9 @@ describe('buildEnvUpdates — full .env mapping', () => {
       googleInput: { GOOGLE_CLIENT_ID: 'gid.apps.googleusercontent.com', GOOGLE_CLIENT_SECRET: 'gsecret-xyz' },
       generatedSecrets: secrets,
       cloudflareAccountId: 'acc',
+      cloudflareApiToken: 'shell-token-123',
     })
+    expect(updates.CLOUDFLARE_API_TOKEN).toBe('shell-token-123')
     expect(updates.VITE_BASE_URL).toBe('https://acme-app.sub.workers.dev')
     expect(updates.PAYMENT_PROVIDER).toBe('creem')
     expect(updates.CREEM_API_KEY).toBe('creem-live-key-123')
@@ -141,6 +143,7 @@ describe('buildEnvUpdates — full .env mapping', () => {
       googleInput: {},
       generatedSecrets: secrets,
       cloudflareAccountId: 'acc',
+      cloudflareApiToken: 'shell-token-123',
     })
     expect(updates.GOOGLE_CLIENT_ID).toBe('')
     expect(updates.GOOGLE_CLIENT_SECRET).toBe('')
