@@ -126,7 +126,7 @@ describe('buildEnvUpdates — full .env mapping', () => {
     expect(updates.CONTACT_TO_EMAIL).toBe('support@acme.dev')
   })
 
-  it('declined google: all three google values empty (target contract = template-side ②)', () => {
+  it('declined google: public ids empty, secret gets a non-empty disabled placeholder (secrets.required never absent)', () => {
     const updates = buildEnvUpdates({
       identity: { origin: 'https://x.workers.dev', dbId: 'db' },
       provider: 'stripe',
@@ -143,7 +143,7 @@ describe('buildEnvUpdates — full .env mapping', () => {
       cloudflareAccountId: 'acc',
     })
     expect(updates.GOOGLE_CLIENT_ID).toBe('')
-    expect(updates.GOOGLE_CLIENT_SECRET).toBe('')
+    expect(updates.GOOGLE_CLIENT_SECRET).toBe('disabled')
     expect(updates.VITE_GOOGLE_CLIENT_ID).toBe('')
     // non-active creem gets placeholders
     expect(updates.CREEM_API_KEY).toMatch(/pending-/)

@@ -178,8 +178,12 @@ export function buildEnvUpdates(input: EnvUpdatesInput): Record<string, string> 
     updates.GOOGLE_CLIENT_SECRET = clientSecret
     updates.VITE_GOOGLE_CLIENT_ID = clientId
   } else {
+    // cf compiles every bindings.secret() into secrets.required — a missing
+    // name fails the first deploy hard (static evidence, cf beta.13). A secret
+    // must never be omitted nor empty: neutral non-empty placeholder keeps the
+    // deploy green, while the empty GOOGLE_CLIENT_ID keeps Google turned off.
     updates.GOOGLE_CLIENT_ID = ''
-    updates.GOOGLE_CLIENT_SECRET = ''
+    updates.GOOGLE_CLIENT_SECRET = 'disabled'
     updates.VITE_GOOGLE_CLIENT_ID = ''
   }
 
