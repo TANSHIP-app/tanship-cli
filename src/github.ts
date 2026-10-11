@@ -23,12 +23,7 @@ export async function ensureGitIdentity(options: {
   const nameValue = name.stdout.trim()
 
   if (emailValue && nameValue) return { email: emailValue, name: nameValue }
-
-  // guide, then set repo-local values once provided
-  if (!emailValue || !nameValue) {
-    throw new MissingGitIdentityError(!emailValue, !nameValue)
-  }
-  return { email: emailValue, name: nameValue }
+  throw new MissingGitIdentityError(!emailValue, !nameValue)
 }
 
 export class MissingGitIdentityError extends Error {
@@ -48,8 +43,11 @@ export async function setGitIdentityLocal(options: {
   runner?: RunLight
 }): Promise<void> {
   const runner = options.runner ?? run
-  await runner('git', ['config', 'user.email', options.email], { cwd: options.projectDir })
-  await runner('git', ['config', 'user.name', options.name], { cwd: options.projectDir })
+  const email = await runner('git', ['config', 'user.email', options.email], { cwd: options.projectDir })
+  const name = await runner('git', ['config', 'user.name', options.name], { cwd: options.projectDir })
+  if (email.code !== 0 || name.code !== 0) {
+    throw new Error(`git config failed (exit ${email.code}/${name.code}): ${(email.stderr || name.stderr).slice(-400)}`)
+  }
 }
 
 export function hasStagedOrStashableChanges(statusOutput: string): boolean {

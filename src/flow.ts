@@ -91,7 +91,7 @@ export async function runCreateFlow(options: FlowOptions): Promise<void> {
     throw new FlowError(STEPS.ANSWERS, 'Names must differ from the template identity (tanship-template-1 / tanship-template-1-assets). Pick distinct names.')
   }
 
-  await runPipeline({ cwd: options.cwd, projectDir, state: freshState(collected.answers), collected, log })
+  await runPipeline({ cwd: options.cwd, projectDir, state: freshState(collected.answers), collected, log, usingAnswersFile: options.answersFile !== undefined })
 }
 
 export async function runResumeFlow(options: FlowOptions): Promise<void> {
@@ -132,7 +132,7 @@ export async function runResumeFlow(options: FlowOptions): Promise<void> {
     }
   }
 
-  await runPipeline({ cwd: options.cwd, projectDir, state, collected, log })
+  await runPipeline({ cwd: options.cwd, projectDir, state, collected, log, usingAnswersFile: options.answersFile !== undefined })
 }
 
 // ── the linear pipeline; every ≤-step guard makes resume idempotent ──────────
@@ -143,6 +143,8 @@ interface PipelineCtx {
   state: State
   collected: CollectedLike
   log: (message: string) => void
+  /** set when Step 1 was answered from a file (automation mode) */
+  usingAnswersFile?: boolean
 }
 
 interface CollectedLike {
@@ -154,6 +156,8 @@ interface CollectedLike {
 
 async function runPipeline(ctx: PipelineCtx): Promise<void> {
   const { state, projectDir, log, cwd } = ctx
+  // true for --answers replays (Step 1 came from a file)
+  const automated = ctx.usingAnswersFile === true
   let cachedEnv: NodeJS.ProcessEnv | null = null
   const ensureEnv = (): NodeJS.ProcessEnv => {
     if (cachedEnv) return cachedEnv
@@ -208,7 +212,7 @@ async function runPipeline(ctx: PipelineCtx): Promise<void> {
     const d1 = await ensureD1OrReuse({ projectDir, name: state.answers.dbName, env: cfEnvValues, log })
     state.createdResources.d1Name = d1.name
     state.createdResources.d1Id = d1.uuid
-    const bucket = await ensureR2WithRenameLoop({ projectDir, state, env: cfEnvValues, log })
+    const bucket = await ensureR2WithRenameLoop({ projectDir, state, env: cfEnvValues, log, interactive: !automated })
     state.answers.bucketName = bucket.name
     state.createdResources.bucketName = bucket.name
 
@@ -331,7 +335,8 @@ async function runPipeline(ctx: PipelineCtx): Promise<void> {
   if (state.step <= STEPS.GITHUB) {
     try {
       await ensureGitIdentity({ projectDir })
-    } catch {
+    } catch (error) {
+      log(`git identity check failed (${error instanceof Error ? error.message.split('\n')[0] : String(error)}) — configuring repo-local values now.`)
       const email = await promptLine('git user.email to configure (repo-local)')
       const name = await promptLine('git user.name to configure (repo-local)')
       if (!email || !name) throw new FlowError(STEPS.GITHUB, 'Both email and name are required to commit.')
@@ -422,8 +427,16 @@ async function ensureD1OrReuse(options: { projectDir: string; name: string; env:
   return result
 }
 
-async function ensureR2WithRenameLoop(options: { projectDir: string; state: State; env: NodeJS.ProcessEnv; log: (m: string) => void }) {
+async function ensureR2WithRenameLoop(options: {
+  projectDir: string
+  state: State
+  env: NodeJS.ProcessEnv
+  log: (m: string) => void
+  /** automation (--answers) has no human to rename interactively */
+  interactive?: boolean
+}) {
   const { state, log } = options
+  const interactive = options.interactive ?? true
   let entry = state.answers.bucketName
   for (;;) {
     log(`Creating R2 bucket "${entry}"…`)
@@ -434,9 +447,18 @@ async function ensureR2WithRenameLoop(options: { projectDir: string; state: Stat
     } catch (error) {
       if (error instanceof R2NameTakenGlobally) {
         log(error.message)
+        if (!interactive) {
+          throw new FlowError(
+            STEPS.RESOURCES,
+            `R2 bucket name "${entry}" is globally taken. Edit "bucketName" in the answers file and rerun with --resume.`,
+          )
+        }
         const next = (await promptLine('A different R2 bucket name (globally unique)')) || ''
+        if (!next) {
+          throw new FlowError(STEPS.RESOURCES, 'No replacement bucket name given — rerun with --resume to retry.')
+        }
         assertNotBanned(next)
-        entry = next || `${entry}-${generatePlaceholder().slice(8, 16)}`
+        entry = next
         state.answers.bucketName = entry
         writeState(options.projectDir, state)
         continue

@@ -60,6 +60,11 @@ function printHelp(): void {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2))
+  if (args.resume && args.dryRun) {
+    p.log.error('--resume and --dry-run together make no sense: resume never re-runs the questionnaire, so there is nothing to simulate.')
+    process.exitCode = 1
+    return
+  }
   p.intro(args.dryRun ? 'tanship — dry run (Steps 0–1 only, zero creation)' : 'tanship — bootstrap a TANSHIP project')
 
   const run = args.resume ? (options: Parameters<typeof runCreateFlow>[0]) => runResumeFlow(options) : runCreateFlow

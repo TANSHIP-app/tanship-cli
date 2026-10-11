@@ -153,14 +153,12 @@ export async function runD1Migrations(options: MigrationOptions): Promise<Migrat
       }
     })
 
-    const settleTimeout = (reason: 'marker' | 'unknown') => {
+    const settleTimeout = () => {
       setTimeout(() => {
         if (finished) return
-        if (reason === 'marker') {
-          // belt & braces for the never-exiting bug
-          child.kill('SIGKILL')
-          setTimeout(() => resolveOnce({ ok: true, reason: 'marker', output: stdout.toString() }), 500)
-        }
+        // belt & braces for the never-exiting bug: SIGTERM ignored twice → SIGKILL
+        child.kill('SIGKILL')
+        setTimeout(() => resolveOnce({ ok: true, reason: 'marker', output: stdout.toString() }), 500)
       }, 2_000)
     }
 
@@ -173,7 +171,7 @@ export async function runD1Migrations(options: MigrationOptions): Promise<Migrat
         finalizing = true
         if (pollTimer) clearInterval(pollTimer)
         child.kill('SIGTERM')
-        settleTimeout('marker')
+        settleTimeout()
         return
       }
       if (now - startedAt >= timeoutMs && exitCode === null) {

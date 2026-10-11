@@ -26,6 +26,10 @@ export interface RewriteRule {
   to: string
   /** short human label used in errors */
   label: string
+  /** a rule marked optional may be absent today (e.g. a bucket mention the
+   * template README currently lacks) — finding it still rewrites it; absence
+   * stays silent instead of failing the strict “找不到即报错” gate */
+  optional?: boolean
 }
 
 export interface RewriteSpec {

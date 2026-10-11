@@ -35,13 +35,35 @@ export function suggestDefaults(seed?: string): { projectName: string; bucketNam
 const required = (value: string | undefined): string | undefined =>
   !value?.trim() ? 'This field is required.' : undefined
 
-const projectNamePattern = (value: string): boolean =>
-  /^[a-z0-9][a-z0-9-]*$/.test(value)
+const NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/
+const GH_OWNER_PATTERN = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/
 
-const projectNameValidator = (value: string | undefined): string | undefined => {
+const nameValidator = (label: string) => (value: string | undefined): string | undefined => {
   const missing = required(value)
   if (missing) return missing
-  return projectNamePattern(value!.trim()) ? undefined : 'Use lowercase letters, numbers and hyphens; start with a letter or number.'
+  return NAME_PATTERN.test(value!.trim())
+    ? undefined
+    : `${label} must be lowercase letters, numbers and hyphens, starting with a letter or number (no slashes, no path escape).`
+}
+
+const projectNameValidator = nameValidator('Project name')
+const dirNameValidator = nameValidator('Directory name')
+const workerNameValidator = nameValidator('Worker name')
+const dbNameValidator = nameValidator('D1 database name')
+const bucketNameValidator = (value: string | undefined): string | undefined => {
+  const missing = required(value)
+  if (missing) return missing
+  if (!NAME_PATTERN.test(value!.trim())) return 'Bucket names must be lowercase letters, numbers and hyphens, starting with a letter or number.'
+  if (value!.trim().length < 3 || value!.trim().length > 63) return 'Bucket names must be 3–63 characters (Cloudflare R2 limit).'
+  return undefined
+}
+const repoNameValidator = nameValidator('Repository name')
+const ghOwnerValidator = (value: string | undefined): string | undefined => {
+  const missing = required(value)
+  if (missing) return missing
+  return GH_OWNER_PATTERN.test(value!.trim())
+    ? undefined
+    : 'GitHub owner must be a valid user/org handle (alphanumeric + single hyphens, ≤39 chars).'
 }
 
 async function askText(options: {
@@ -86,18 +108,21 @@ export async function collectAnswers(services: CollectServices, seed?: string): 
     message: 'Directory (inside the current folder)',
     placeholder: projectName,
     defaultValue: projectName,
+    validate: dirNameValidator,
   })) || projectName
 
   const workerName = (await askText({
     message: 'Cloudflare Worker name',
     placeholder: projectName,
     defaultValue: projectName,
+    validate: workerNameValidator,
   })) || projectName
 
   const dbName = (await askText({
     message: 'D1 database name',
     placeholder: projectName,
     defaultValue: projectName,
+    validate: dbNameValidator,
   })) || projectName
 
   const defaultBucket = `${projectName}-assets`
@@ -105,6 +130,7 @@ export async function collectAnswers(services: CollectServices, seed?: string): 
     message: 'R2 bucket name (globally unique across Cloudflare!)',
     placeholder: defaultBucket,
     defaultValue: defaultBucket,
+    validate: bucketNameValidator,
   })) || defaultBucket
 
   let ghLogin = ''
@@ -117,12 +143,14 @@ export async function collectAnswers(services: CollectServices, seed?: string): 
     message: 'GitHub owner for the new private repo (user or org you can create repos in)',
     placeholder: ghLogin || 'your-github-handle',
     defaultValue: ghLogin || undefined,
+    validate: ghOwnerValidator,
   })) || ghLogin || 'missing-github-owner'
 
   const repoName = (await askText({
     message: 'GitHub repository name (created as PRIVATE)',
     placeholder: projectName,
     defaultValue: projectName,
+    validate: repoNameValidator,
   })) || projectName
 
   const provider = await ask(p.select<Provider>({

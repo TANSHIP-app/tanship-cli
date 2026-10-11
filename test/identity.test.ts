@@ -207,6 +207,20 @@ describe('buildRewriteSpecs + applyRewrite', () => {
     expect(out).not.toContain(TEMPLATE_IDENTITY.originHost)
   })
 
+  it('README bucket mention: rewritten when present (future-proof), optional when absent', () => {
+    const withBucket = README_FIXTURE.replace(
+      '`tanship-template-1` from',
+      '`tanship-template-1` (bucket `tanship-template-1-assets`) from',
+    )
+    const rewritten = rewriteFixture(specs, 'README.md', withBucket)
+    expect(rewritten).toContain('`acme-assets`')
+    expect(rewritten).not.toContain(TEMPLATE_IDENTITY.bucketName)
+    // absent stays silent — no strict failure, no residue (bucket prefix never
+    // leaks because the optional rule runs BEFORE the bare-name rule)
+    const summary = applyRewrite(README_FIXTURE, specFor(specs, 'README.md').rules, 'README.md')
+    expect(summary.applied.some((a) => a.label.includes('R2 bucket example'))).toBe(true)
+  })
+
   it('rewrites AGENTS.md bucket example before bare worker name', () => {
     const out = rewriteFixture(specs, 'src/server/AGENTS.md', AGENTS_FIXTURE)
     expect(out).toContain('`acme-assets`')

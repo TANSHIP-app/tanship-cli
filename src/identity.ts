@@ -114,6 +114,7 @@ export function buildRewriteSpecs(identity: Identity): RewriteSpec[] {
       file: 'README.md',
       rules: [
         { label: 'canonical origin host', from: t.originHost, to: identity.originHost },
+        { label: 'R2 bucket example', from: t.bucketName, to: identity.bucketName, optional: true },
         { label: 'worker/db/tail name', from: t.workerName, to: identity.workerName },
       ],
     },
@@ -152,6 +153,10 @@ export function applyRewrite(content: string, rules: RewriteRule[], fileName = '
     if (count === 0) {
       if (options.resumeMode && current.includes(rule.to)) {
         applied.push({ label: `${rule.label} (already applied)`, count: 0 })
+        continue
+      }
+      if (rule.optional) {
+        applied.push({ label: `${rule.label} (absent — optional)`, count: 0 })
         continue
       }
       const where = fileName ? ` in ${fileName}` : ''

@@ -49,8 +49,11 @@ created-resource ids only. Pasted credentials go into `<project>/.env`
 For E2E reproducibility (“one command, from zero to deployed, rerunnable”):
 
 ```bash
-npx tanship-cli create --answers ./e2e-answers.json --yes? no — the overview confirm stays one Enter.
+npx tanship-cli create --answers ./e2e-answers.json
 ```
+
+Automation replays still pause at the overview confirm (one Enter / one
+expect send) before anything is created — a human stays on the trigger.
 
 The JSON file shape (validated strictly):
 

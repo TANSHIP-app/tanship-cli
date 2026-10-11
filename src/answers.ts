@@ -52,11 +52,6 @@ export function loadAnswersFile(path: string): AnswersFile {
     }
     if (typeof answers.bucketName === 'string' && !validName(answers.bucketName as string)) errors.push('answers.bucketName must be lowercase a-z 0-9 hyphens')
     if (typeof answers.contactToEmail === 'string' && !validEmail(answers.contactToEmail as string)) errors.push('answers.contactToEmail must be an email')
-    if (answers.googleEnabled === true) {
-      if (typeof answers.GOOGLE_CLIENT_ID !== 'string' && typeof answers.GOOGLE_CLIENT_SECRET !== 'string') {
-        // google credentials live in googleInput below
-      }
-    }
   }
 
   if (typeof file.resendApiKey !== 'string' || file.resendApiKey.trim() === '') errors.push('resendApiKey is missing')
