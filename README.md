@@ -1,20 +1,15 @@
 # tanship-cli
 
-`npx tanship-cli create` — one guided run that turns a fresh TANSHIP template
-clone into a deployed, privately-owned project:
+`npx tanship-cli create` — one guided run that turns a fresh TANSHIP template clone into a deployed, privately-owned project:
 
 1. preflight toolcheck (node ≥22, pnpm, git, gh auth, Cloudflare credentials)
 2. guided questionnaire + single overview confirm
 3. clone `TANSHIP-app/tanship_template_1` (remote renamed to `upstream`)
 4. `pnpm install` + `cloudflare.vars.json` `{}` placeholder (fresh-clone guard)
-5. Cloudflare D1 + R2 creation with read-back (reuses existing names; a
-   globally-taken R2 name forces a rename)
+5. Cloudflare D1 + R2 creation with read-back (reuses existing names; a globally-taken R2 name forces a rename)
 6. identity rewrite across 13 files + **residue scan** (must be 0 matches)
-7. `.env` generation (3 generated secrets, pasted keys, neutral placeholders
-   for inactive providers / Turnstile / Chatwoot) + `pnpm cloudflare:sync-env`
-8. D1 migrations (`--local`, then `--remote`) — **the command that never exits
-   is handled**: completion markers, quiet-window settle, SIGTERM/SIGKILL,
-   exit-0-without-marker is treated as failure
+7. `.env` generation (3 generated secrets, pasted keys, neutral placeholders for inactive providers / Turnstile / Chatwoot) + `pnpm cloudflare:sync-env`
+8. D1 migrations (`--local`, then `--remote`) — **the command that never exits is handled**: completion markers, quiet-window settle, SIGTERM/SIGKILL, exit-0-without-marker is treated as failure
 9. first `pnpm deploy:production` + origin health poll
 10. commit + private GitHub repo (`gh repo create --private --source . --remote origin --push`)
 11. final report (names only — secret values are never echoed)
@@ -27,9 +22,7 @@ clone into a deployed, privately-owned project:
   - `CLOUDFLARE_ACCOUNT_ID`
   - `CLOUDFLARE_API_TOKEN` (template: “Edit Cloudflare Workers”)
 
-Every spawned `cf` command gets these variables injected explicitly — cf does
-not read `.env` by itself. The token intentionally lives only in the shell +
-`.env` (never written by the CLI into state).
+Every spawned `cf` command gets these variables injected explicitly — cf does not read `.env` by itself. The token intentionally lives only in the shell + `.env` (never written by the CLI into state).
 
 ## Usage
 
@@ -40,9 +33,7 @@ npx tanship-cli create --dry-run           # Steps 0–1 only, zero creation
 npx tanship-cli create --resume            # continue an interrupted run
 ```
 
-Progress lives in `<project>/.tanship/state.json` — non-secret answers and
-created-resource ids only. Pasted credentials go into `<project>/.env`
-(gitignored) and are never persisted to state.
+Progress lives in `<project>/.tanship/state.json` — non-secret answers and created-resource ids only. Pasted credentials go into `<project>/.env` (gitignored) and are never persisted to state.
 
 ## Replayable automation mode (`--answers`)
 
@@ -52,10 +43,7 @@ For E2E reproducibility (“one command, from zero to deployed, rerunnable”):
 npx tanship-cli create --answers ./e2e-answers.json
 ```
 
-Automation replays still pause at the overview confirm (one Enter / one
-expect send) before anything is created — a human stays on the trigger.
-
-The JSON file shape (validated strictly):
+Automation replays still pause at the overview confirm (one Enter / one expect send) before anything is created — a human stays on the trigger. The JSON file shape (validated strictly):
 
 ```jsonc
 {
@@ -78,30 +66,19 @@ The JSON file shape (validated strictly):
 }
 ```
 
-The overview confirm step stays interactive on purpose: automation replays are
-explicitly confirmed by a human (or `expect`) before anything is created.
+The overview confirm step stays interactive on purpose: automation replays are explicitly confirmed by a human (or `expect`) before anything is created.
 
 ## Contract points (template ↔ CLI)
 
 Changing any of these in the template means a CLI release:
 
 - Template repo: `TANSHIP-app/tanship_template_1` (`gh repo clone`, HTTPS)
-- Script names: `cloudflare:sync-env`, `deploy:check`, `deploy:production`,
-  `db:migrate:local`, `db:migrate:remote`, `build`
-- Env names (full list from `.env.example`): public names
-  `VITE_*`, `PAYMENT_PROVIDER`, `CREEM_MODE`, `CREEM_PRODUCT_*_ID`,
-  `STRIPE_PRICE_*_ID`, `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_WEBHOOK_ID`,
-  `PAYPAL_PLAN_*_ID`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`,
-  `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `VITE_TURNSTILE_SITE_KEY`,
-  `VITE_ENABLE_TWITTER_TESTIMONIALS`, `VITE_TESTIMONIAL_TWEET_IDS`;
-  secrets `BETTER_AUTH_SECRET`, `NEWSLETTER_TOKEN_SECRET`,
-  `CONTACT_FORM_SECRET`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`,
-  `GOOGLE_CLIENT_SECRET`, `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`,
-  `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_SECRET`;
-  tooling `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`
-- Config structure: `cloudflare.vars.json` (local-only, imported by
-  `cloudflare.config.ts`), D1 binding under `worker.env.DB` (`name`, `id`),
-  R2 binding `ASSETS_R2` (`name`)
+- Script names: `cloudflare:sync-env`, `deploy:check`, `deploy:production`, `db:migrate:local`, `db:migrate:remote`, `build`
+- Env names (full list from `.env.example`):
+  - public: `VITE_*`, `PAYMENT_PROVIDER`, `CREEM_MODE`, `CREEM_PRODUCT_*_ID`, `STRIPE_PRICE_*_ID`, `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_PLAN_*_ID`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `VITE_TURNSTILE_SITE_KEY`, `VITE_ENABLE_TWITTER_TESTIMONIALS`, `VITE_TESTIMONIAL_TWEET_IDS`
+  - secrets: `BETTER_AUTH_SECRET`, `NEWSLETTER_TOKEN_SECRET`, `CONTACT_FORM_SECRET`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `GOOGLE_CLIENT_SECRET`, `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_SECRET`
+  - tooling: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`
+- Config structure: `cloudflare.vars.json` (local-only, imported by `cloudflare.config.ts`), D1 binding under `worker.env.DB` (`name`, `id`), R2 binding `ASSETS_R2` (`name`)
 - Identity rewrite checklist (plan §3 Step 5 — 13 files):
 
 | # | File | Rewritten |
@@ -120,10 +97,7 @@ Changing any of these in the template means a CLI release:
 | 12 | `src/tests/analytics-host.test.tsx`, `src/tests/auth-handler-identity.test.ts` | origin fixtures |
 | 13 | `scripts/deploy-production.mjs` | secrets tmpdir prefix |
 
-Residue scan patterns are precise literals: template worker name, template D1
-id, template `workers.dev` origin host. Bare account handles are deliberately
-not scanned (they would mis-hit the dependency name
-`@pang3fan-creator/analytics-kit`).
+Residue scan patterns are precise literals: template worker name, template D1 id, template `workers.dev` origin host. Bare account handles are deliberately not scanned (they would mis-hit the dependency name `@pang3fan-creator/analytics-kit`).
 
 ## Development
 
@@ -134,11 +108,6 @@ pnpm build                      # emit dist/
 pnpm exec vitest run test/<name>.test.ts   # targeted suites
 ```
 
-Test suites: `identity` (rewrite engine + residue scan + resume mode),
-`migrate` (hang → marker → SIGTERM handling), `envfile` (rendering + placeholder
-rules), `state` (no secrets persisted), `proc` (credential injection),
-`resources` (D1/R2 parse + reuse logic + subdomain), `preflight` (Step 0
-gates), `report` (names-only guarantee).
+Test suites: `identity` (rewrite engine + residue scan + resume mode), `migrate` (hang → marker → SIGTERM handling), `envfile` (rendering + placeholder rules), `state` (no secrets persisted), `proc` (credential injection), `resources` (D1/R2 parse + reuse logic + subdomain), `preflight` (Step 0 gates), `report` (names-only guarantee).
 
-E2E (stays out of unit runs): real Cloudflare resources, strictly serial, one
-round-trip per round; artifacts under `test/e2e/`.
+E2E (stays out of unit runs): real Cloudflare resources, strictly serial, one round-trip per round; artifacts under `test/e2e/`.
