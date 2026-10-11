@@ -104,7 +104,8 @@ export async function runResumeFlow(options: FlowOptions): Promise<void> {
   log(`Resuming at step ${state.step} (${stepName(state.step)}) for project ${projectDir}`)
 
   let collected = reCollectedFor(state)
-  if (state.step < STEPS.ENV) {
+  if (state.step <= STEPS.ENV) {
+    // env step itself is the last consumer of pasted secrets
     if (options.answersFile) {
       // replayable resume: secrets were never written to disk yet (.env
       // appears in Step 6) and state must stay secretless
