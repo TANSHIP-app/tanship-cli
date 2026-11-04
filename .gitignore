@@ -4,3 +4,5 @@ dist/
 *.log
 .tanship/
 !test/e2e/*.log
+
+local/
