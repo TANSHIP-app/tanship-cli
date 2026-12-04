@@ -1,4 +1,4 @@
-import type { Answers } from './types.js'
+import { TEMPLATE_REPO, type Answers } from './types.js'
 
 /** Secret names referenced in reports — values are never echoed. */
 export const SECRET_NAMES = [
@@ -27,7 +27,7 @@ export function buildReport(input: ReportInput): string {
   lines.push('════════════════════════════════════════════════════════')
   lines.push('')
   lines.push(`Site              ${input.origin}`)
-  lines.push(`GitHub repo       ${input.repoUrl} (private, upstream → ${'TANSHIP-app/tanship_template_1'})`)
+  lines.push(`GitHub repo       ${input.repoUrl} (private, upstream → ${TEMPLATE_REPO})`)
   lines.push('')
   lines.push('Cloudflare resources created')
   lines.push(`  D1 database     ${input.d1Name} (${input.d1Id})`)

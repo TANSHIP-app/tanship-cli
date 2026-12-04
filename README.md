@@ -4,7 +4,7 @@
 
 1. preflight toolcheck (node ≥22, pnpm, git, gh auth, Cloudflare credentials)
 2. guided questionnaire + single overview confirm
-3. clone `TANSHIP-app/tanship_template_1` (remote renamed to `upstream`)
+3. clone `TANSHIP-app/tanship-template` (remote renamed to `upstream`)
 4. `pnpm install` + `cloudflare.vars.json` `{}` placeholder (fresh-clone guard)
 5. Cloudflare D1 + R2 creation with read-back (reuses existing names; a globally-taken R2 name forces a rename)
 6. identity rewrite across 13 files + **residue scan** (must be 0 matches)
@@ -72,7 +72,7 @@ The overview confirm step stays interactive on purpose: automation replays are e
 
 Changing any of these in the template means a CLI release:
 
-- Template repo: `TANSHIP-app/tanship_template_1` (`gh repo clone`, HTTPS)
+- Template repo: `TANSHIP-app/tanship-template` (`gh repo clone`, HTTPS)
 - Script names: `cloudflare:sync-env`, `deploy:check`, `deploy:production`, `db:migrate:local`, `db:migrate:remote`, `build`
 - Env names (full list from `.env.example`):
   - public: `VITE_*`, `PAYMENT_PROVIDER`, `CREEM_MODE`, `CREEM_PRODUCT_*_ID`, `STRIPE_PRICE_*_ID`, `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_PLAN_*_ID`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `VITE_TURNSTILE_SITE_KEY`, `VITE_ENABLE_TWITTER_TESTIMONIALS`, `VITE_TESTIMONIAL_TWEET_IDS`, `ADMIN_EMAILS`

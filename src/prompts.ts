@@ -2,7 +2,7 @@ import * as p from '@clack/prompts'
 
 import { PROVIDERS } from './envfile.js'
 import { validateNameField } from './names.js'
-import type { Answers, Provider } from './types.js'
+import { TEMPLATE_REPO, type Answers, type Provider } from './types.js'
 
 export interface Collected {
   answers: Answers
@@ -228,7 +228,7 @@ export function buildOverview(input: Collected, originPending = '<origin after r
   const lines: string[] = []
   lines.push('Overview — everything below gets created/changed after you confirm:')
   lines.push(`  Directory        ./${answers.dirName}`)
-  lines.push('  Template         TANSHIP-app/tanship_template_1 → remote renamed to upstream')
+  lines.push(`  Template         ${TEMPLATE_REPO} → remote renamed to upstream`)
   lines.push(`  Cloudflare D1    ${answers.dbName}`)
   lines.push(`  Cloudflare R2    ${answers.bucketName} (globally unique name!)`)
   lines.push(`  Worker           ${answers.workerName}`)

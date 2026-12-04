@@ -46,4 +46,4 @@ export const STEPS = {
   DONE: 11,
 } as const
 
-export const TEMPLATE_REPO = 'TANSHIP-app/tanship_template_1'
+export const TEMPLATE_REPO = 'TANSHIP-app/tanship-template'

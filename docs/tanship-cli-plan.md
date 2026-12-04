@@ -91,7 +91,7 @@ hUwJ2fOL8ZSbkUitEpMJ7Q==>test-analytics-key
 - 创建任何资源前展示总览,一次确认。
 
 ### Step 2 clone + remote 编排
-- `gh repo clone TANSHIP-app/tanship_template_1 <dir>`;失败(404)= 提示"未获模板访问权";
+- `gh repo clone TANSHIP-app/tanship-template <dir>`;失败(404)= 提示"未获模板访问权";
 - `git remote rename origin upstream`(HTTPS;origin 留给 Step 9 的 gh 自建——sourceInit 无条件 `git remote add origin`)。
 
 ### Step 3 安装 + 占位 vars 文件

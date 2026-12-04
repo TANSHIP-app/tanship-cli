@@ -4,7 +4,7 @@
 
 ## Project in one paragraph
 
-The CLI turns a fresh private clone of `TANSHIP-app/tanship_template_1` into a deployed, privately-owned project in one guided run: Cloudflare D1/R2 → 13-file identity rewrite → `.env` → migrations → first production deploy → private GitHub repo. Node ≥22 + TypeScript (NodeNext, strict) + `@clack/prompts` (the only runtime dependency).
+The CLI turns a fresh private clone of `TANSHIP-app/tanship-template` into a deployed, privately-owned project in one guided run: Cloudflare D1/R2 → 13-file identity rewrite → `.env` → migrations → first production deploy → private GitHub repo. Node ≥22 + TypeScript (NodeNext, strict) + `@clack/prompts` (the only runtime dependency).
 
 ## Hard rules (red lines — enforced by tests and design, never weaken them)
 
