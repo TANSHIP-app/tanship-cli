@@ -1,8 +1,12 @@
 import { spawn } from 'node:child_process'
 
 /**
- * `cf d1 migrations apply` never exits by itself in cf 1.0.0-beta.13/14
- * (verified twice, even with zero pending migrations). This module therefore:
+ * `cf d1 migrations apply` hung forever after printing its result on
+ * cf 1.0.0-beta.13/14 (verified twice, even with zero pending migrations).
+ * cf 1.0.0 exits on its own again (verified 2026-12-13 for apply, no-op and
+ * local runs — see test/e2e/cf-1.0.0-migrations-2026-12-13.log), yet the guard
+ * stays: it is the only protection if the hang returns in a future build.
+ * This module therefore:
  *   - spawns asynchronously, streams output,
  *   - watches for completion markers ("No migrations to apply", or a tailing
  *     parseable JSON results array),
@@ -83,9 +87,9 @@ export function looksComplete(strippedOutput: string): boolean {
 }
 
 /** Matches the template's own scripts: remote = NO extra args (cf's `apply`
- * without --local already runs remote); local adds --local --persist-to. The
- * plan draft's `--remote --dir migrations` is not a real cf beta.13 CLI
- * surface (verified live in E2E round 1: "Unknown argument: remote"). */
+ * without --local already runs remote); local adds --local --persist-to.
+ * cf 1.0.0 still has no `--remote` flag (verified 2026-12-13); it now accepts
+ * `--dir`, but the template keeps migrations in the default `./migrations`. */
 export function migrationArgs(dbId: string, mode: 'local' | 'remote'): string[] {
   const args = ['exec', 'cf', 'd1', 'migrations', 'apply', dbId]
   if (mode === 'local') args.push('--local', '--persist-to', '.cloudflare/state')

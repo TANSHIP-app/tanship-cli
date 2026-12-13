@@ -9,7 +9,7 @@
 5. Cloudflare D1 + R2 creation with read-back (reuses existing names; a globally-taken R2 name forces a rename)
 6. identity rewrite of the docs/test fixtures the template still ships + **residue scan** (must be 0 matches); resource identity itself is written into `.env`
 7. `.env` generation (3 generated secrets, pasted keys, neutral placeholders for inactive providers / Turnstile / Chatwoot) + `pnpm cloudflare:sync-env`
-8. D1 migrations (`--local`, then `--remote`) — **the command that never exits is handled**: completion markers, quiet-window settle, SIGTERM/SIGKILL, exit-0-without-marker is treated as failure
+8. D1 migrations (`--local`, then `--remote`) — completion markers + quiet-window settle + SIGTERM/SIGKILL, exit-0-without-marker is treated as failure; cf 1.0.0 exits by itself (re-verified 2026-12-13) and the guard stays for whichever build regresses
 9. first `pnpm deploy:production` + origin health poll
 10. commit + private GitHub repo (`gh repo create --private --source . --remote origin --push`)
 11. final report (names only — secret values are never echoed)

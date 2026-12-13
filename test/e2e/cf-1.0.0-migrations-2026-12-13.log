@@ -1,0 +1,50 @@
+# cf 1.0.0 — `d1 migrations apply` completion behavior (verified 2026-12-13)
+
+Question: the template pins `cf` 1.0.0 since 2026-12-10; the beta.13/14 builds were verified
+hanging forever after printing their result. Does the hang still exist on 1.0.0?
+
+Method: `runD1Migrations()` from `src/migrate.ts` (built `dist/`), driven against throwaway D1
+databases created for this probe, in a clean `git archive` copy of the template with the
+template's own `node_modules` linked in. Credentials came from the template's local `.env`
+(deploy-grade token); both databases were deleted afterwards and `cf d1 list` confirmed no
+probe database remained.
+
+Harness per scenario (stdout streamed through the real `log` hook, 240 s timeout, 5 s quiet window):
+
+    node /tmp/mig-run.mjs <db-id> <remote|local>
+
+| # | scenario | pending | ok | reason | elapsed |
+|---|----------|---------|----|--------|---------|
+| 1 | remote | 9 | yes | `marker` | 3027 ms |
+| 2 | remote, rerun on the same database | 0 | yes | `marker` | 1141 ms |
+| 3 | local (`--local --persist-to .cloudflare/state`) | 9 | yes | `marker` | 1854 ms |
+| 4 | remote, non-existent database id | — | no | `exited-without-completion-marker` | 787 ms |
+
+Scenario 1 output ended in the 9-element JSON array (`0000_auth_core.sql` … `0008_admin_core.sql`,
+each `"status": "✅"`); scenario 2 ended in `[]`; scenario 3 wrote `.cloudflare/state/v3/`.
+
+Direct invocation, same project dir, no wrapper:
+
+    $ time pnpm exec cf d1 migrations apply <db-id>
+    []
+    real 0m1.234s
+    user 0m0.602s
+    sys  0m0.088s
+    EXIT=0
+
+## Verdict
+
+cf 1.0.0 exits on its own in every success case: each elapsed time is **below the 5 s marker
+quiet window**, so the result came from the child's `exit` event, not from the SIGTERM path.
+The beta.13/14 hang is gone, and exit code 0 is trustworthy again for this command.
+
+The marker guard in `src/migrate.ts` stays anyway — it costs nothing, it is the only protection
+if the hang returns in a future build, and scenario 4 shows it still reports a real failure
+instead of trusting an exit code.
+
+## CLI 1.0.0 surface notes
+
+`cf d1 migrations apply --help` (1.0.0) offers `--local`, `--persist-to`, `--dir`, `--pattern`,
+`--table`, `--dry-run`. There is still **no `--remote`**: the bare invoke is the remote path.
+`--dir` now exists (it did not in beta.13), but the default `./migrations` is what the template
+uses, so the CLI keeps passing no `--dir`.

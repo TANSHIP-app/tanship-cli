@@ -139,6 +139,9 @@ hUwJ2fOL8ZSbkUitEpMJ7Q==>test-analytics-key
 - `pnpm cloudflare:sync-env`(此步同时把 `{}` 占位覆盖为真值)。
 
 ### Step 7 迁移(⚠️ cf 迁移命令完成后**进程不退出**——已实测,beta.13/14 同,连"无迁移可跑"也挂)
+
+> **2026-12-13 复验(cf 1.0.0,模板 12-10 起锁定该版本)**:**挂起已消失**。真实 D1 上实测四个场景——远程 9 个待跑 3.0s、远程无迁移 1.1s、本地 `--local` 1.9s、Nonexistent id 报错退出 787ms;三个成功场景的耗时都**低于 5s 静默窗**,说明是进程自己退出而非被 SIGTERM。裸调用 `pnpm exec cf d1 migrations apply <id>` 1.234s 退出码 0。标记检测机制**保留**作为回归兜底。证据:`test/e2e/cf-1.0.0-migrations-2026-12-13.log`。另:`--dir` 在 1.0.0 已存在(默认 `./migrations`),`--remote` 仍不存在。
+
 - **用异步 spawn**:监听完成标记(JSON 数组收尾 / `No migrations to apply`)+ 完成后主动 SIGTERM;**禁用 `--quiet`**(它把完成输出也吞掉);`--local` 与 `--remote` 同防;
 - 顺序:`--local`(`--persist-to .cloudflare/state`)→ `--remote --dir migrations`(**先于首次部署**);
   - **⚡ E2E 实测修正(2026-10-11):cf beta.13 无 `--remote`/`--dir` 参数面**(报 `Unknown argument: remote`,cli 仓库 test/e2e/e2e-round1-resume.log:81)——真实命令与模板 `db:migrate:remote` 一致:`cf d1 migrations apply <id>`(裸前进即远程);CLI 已按此对齐;
