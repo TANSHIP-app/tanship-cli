@@ -241,8 +241,8 @@ export function buildOverview(input: Collected, originPending = '<origin after r
   lines.push(`  Google sign-in   ${answers.googleEnabled ? 'enabled' : 'disabled (button hidden; values left empty)'}`)
   lines.push('  Turnstile/Chatwoot   neutral placeholders → action checklist at the end')
   lines.push('  Secrets          3 generated (≥32 chars, mutually distinct) + pasted keys → .env only; never in state.json, never printed')
-  lines.push('  Migration        local schema then remote D1 migration (the command that never exits → handled)')
-  lines.push('  Then             13-file identity rewrite + residue scan → .env + sync → deploy → private repo push')
+  lines.push('  Migration        local schema then remote D1 migrations (completion markers + hang guard)')
+  lines.push('  Then             identity rewrite of the shipped docs/test fixtures + residue scan → .env + sync → deploy → private repo push')
   return lines.join('\n')
 }
 
