@@ -107,12 +107,20 @@ export function assertDistinctSecrets(secrets: GeneratedSecrets): void {
 }
 
 export interface IdentityInput {
-  origin: string
+  /** The template reads its Cloudflare resource identity from `.env`, so these
+   * names are the only place a fork's Worker/D1/R2 ownership is declared. */
+  workerName: string
+  dbName: string
   dbId: string
+  bucketName: string
+  origin: string
 }
 
 export interface EnvUpdatesInput {
   identity: IdentityInput
+  /** Customer-facing product name; the template interpolates it as `{{brand}}`
+   * in UI copy, page titles, OG cards and e-mail subjects. */
+  brandName: string
   provider: 'creem' | 'stripe' | 'paypal'
   providerInput: Record<string, string>
   resendApiKey: string
@@ -139,6 +147,7 @@ export function buildEnvUpdates(input: EnvUpdatesInput): Record<string, string> 
   const updates: Record<string, string> = {}
 
   updates.VITE_BASE_URL = input.identity.origin
+  updates.VITE_BRAND_NAME = input.brandName
   updates.PAYMENT_PROVIDER = input.provider
   updates.RESEND_API_KEY = input.resendApiKey
   updates.CONTACT_TO_EMAIL = input.contactToEmail
@@ -146,6 +155,9 @@ export function buildEnvUpdates(input: EnvUpdatesInput): Record<string, string> 
   updates.CLOUDFLARE_ACCOUNT_ID = input.cloudflareAccountId
   updates.CLOUDFLARE_API_TOKEN = input.cloudflareApiToken
   updates.CLOUDFLARE_DATABASE_ID = input.identity.dbId
+  updates.CLOUDFLARE_WORKER_NAME = input.identity.workerName
+  updates.CLOUDFLARE_DATABASE_NAME = input.identity.dbName
+  updates.CLOUDFLARE_BUCKET_NAME = input.identity.bucketName
 
   updates.BETTER_AUTH_SECRET = input.generatedSecrets.BETTER_AUTH_SECRET
   updates.NEWSLETTER_TOKEN_SECRET = input.generatedSecrets.NEWSLETTER_TOKEN_SECRET

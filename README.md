@@ -7,7 +7,7 @@
 3. clone `TANSHIP-app/tanship-template` (remote renamed to `upstream`)
 4. `pnpm install` + `cloudflare.vars.json` `{}` placeholder (fresh-clone guard)
 5. Cloudflare D1 + R2 creation with read-back (reuses existing names; a globally-taken R2 name forces a rename)
-6. identity rewrite across 13 files + **residue scan** (must be 0 matches)
+6. identity rewrite of the docs/test fixtures the template still ships + **residue scan** (must be 0 matches); resource identity itself is written into `.env`
 7. `.env` generation (3 generated secrets, pasted keys, neutral placeholders for inactive providers / Turnstile / Chatwoot) + `pnpm cloudflare:sync-env`
 8. D1 migrations (`--local`, then `--remote`) — **the command that never exits is handled**: completion markers, quiet-window settle, SIGTERM/SIGKILL, exit-0-without-marker is treated as failure
 9. first `pnpm deploy:production` + origin health poll
@@ -75,27 +75,21 @@ Changing any of these in the template means a CLI release:
 - Template repo: `TANSHIP-app/tanship-template` (`gh repo clone`, HTTPS)
 - Script names: `cloudflare:sync-env`, `deploy:check`, `deploy:production`, `db:migrate:local`, `db:migrate:remote`, `build`
 - Env names (full list from `.env.example`):
-  - public: `VITE_*`, `PAYMENT_PROVIDER`, `CREEM_MODE`, `CREEM_PRODUCT_*_ID`, `STRIPE_PRICE_*_ID`, `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_PLAN_*_ID`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `VITE_TURNSTILE_SITE_KEY`, `VITE_ENABLE_TWITTER_TESTIMONIALS`, `VITE_TESTIMONIAL_TWEET_IDS`, `ADMIN_EMAILS`
+  - public: `VITE_*`, `VITE_BRAND_NAME`, `PAYMENT_PROVIDER`, `CREEM_MODE`, `CREEM_PRODUCT_*_ID`, `STRIPE_PRICE_*_ID`, `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_PLAN_*_ID`, `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `VITE_TURNSTILE_SITE_KEY`, `VITE_ENABLE_TWITTER_TESTIMONIALS`, `VITE_TESTIMONIAL_TWEET_IDS`, `ADMIN_EMAILS`
   - secrets: `BETTER_AUTH_SECRET`, `NEWSLETTER_TOKEN_SECRET`, `CONTACT_FORM_SECRET`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `GOOGLE_CLIENT_SECRET`, `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_SECRET`
-  - tooling: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`
+  - tooling: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`, `CLOUDFLARE_WORKER_NAME`, `CLOUDFLARE_DATABASE_NAME`, `CLOUDFLARE_BUCKET_NAME`
 - Config structure: `cloudflare.vars.json` (local-only, imported by `cloudflare.config.ts`), D1 binding under `worker.env.DB` (`name`, `id`), R2 binding `ASSETS_R2` (`name`)
-- Identity rewrite checklist (plan §3 Step 5 — 13 files):
+- **Resource identity lives in `.env`** (template refactor, 2026-12): `cloudflare.config.ts` and every deploy script read worker/database/bucket names through `scripts/cloudflare-resources.mjs`, so Step 6 writes the four `CLOUDFLARE_*` identity values and no source file carries literals to rewrite
+- Identity rewrite checklist (plan §3 Step 5 — 6 files):
 
 | # | File | Rewritten |
 |---|------|-----------|
-| 1 | `cloudflare.config.ts` | worker name, DB name+id, R2 bucket |
-| 2 | `scripts/cloudflare-env.mjs` | `PRODUCTION_BASE_URL` |
-| 3 | `scripts/build-cloudflare.mjs` | `PRODUCTION_BASE_URL` |
-| 4 | `scripts/deploy-check.mjs` | worker/db name constants, db id constant |
-| 5 | `package.json` | `db:migrate:*` D1 ids |
-| 6 | `.env` | generated in Step 6 — not rewritten in Step 5 |
-| 7 | `src/tests/cloudflare-build.test.ts` | origin assertions |
-| 8 | `src/tests/cloudflare-env-sync.test.ts` | origin fixture |
-| 9 | `src/tests/deploy-preflight.test.ts` | worker/db name + id fixtures |
-| 10 | `README.md` | worker/db name, origin host, tail name |
-| 11 | `src/server/AGENTS.md` | bucket example, tail name |
-| 12 | `src/tests/analytics-host.test.tsx`, `src/tests/auth-handler-identity.test.ts` | origin fixtures |
-| 13 | `scripts/deploy-production.mjs` | secrets tmpdir prefix |
+| 1 | `src/tests/cloudflare-env-sync.test.ts` | D1 id fixture |
+| 2 | `src/tests/deploy-preflight.test.ts` | D1 id fixture |
+| 3 | `src/tests/analytics-host.test.tsx`, `src/tests/auth-handler-identity.test.ts` | origin fixtures |
+| 4 | `README.md` | origin host, worker/db name, tail name |
+| 5 | `src/server/AGENTS.md` | bucket example, tail name |
+| 6 | `.env` | generated in Step 6 — carries the resource identity, not rewritten in Step 5 |
 
 Residue scan patterns are precise literals: template worker name, template D1 id, template `workers.dev` origin host. Bare account handles are deliberately not scanned (they would mis-hit the dependency name `@pang3fan-creator/analytics-kit`).
 

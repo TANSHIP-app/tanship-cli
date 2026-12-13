@@ -12,95 +12,26 @@ export interface AppliedRule {
   count: number
 }
 
-function baseLine(origin: string): string {
-  return `const PRODUCTION_BASE_URL = '${origin}'`
-}
-
-interface ConfigSnippets {
-  d1Block: string
-  r2Block: string
-  workerNameLine: string
-}
-
-function configSnippets(dbName: string, dbId: string, bucketName: string, workerName: string): ConfigSnippets {
-  return {
-    d1Block: [
-      '      DB: bindings.d1({',
-      `        name: "${dbName}",`,
-      `        id: "${dbId}",`,
-      '      }),',
-    ].join('\n'),
-    r2Block: [
-      '      ASSETS_R2: bindings.r2({',
-      `        name: "${bucketName}",`,
-      '      }),',
-    ].join('\n'),
-    workerNameLine: [
-      `    name: "${workerName}",`,
-      '    compatibilityDate: "2026-07-16",',
-    ].join('\n'),
-  }
-}
-
 /**
- * The full identity surface (plan §3 Step 5, verified against the template).
- * Sequential exact-literal replacement. Order matters: longer contexts
- * (origin host, bucket, DB block) must be rewritten before the bare template
- * worker/database name.
+ * The identity surface Step 5 still rewrites. The template moved its Cloudflare
+ * resource identity into `.env` (2026-12, `scripts/cloudflare-resources.mjs`),
+ * so `cloudflare.config.ts` and the deploy scripts read names from there and
+ * Step 6 writes them. What is left are docs and test fixtures, which must not
+ * ship the template's own identity inside a customer project.
+ * Sequential exact-literal replacement; the origin host carries the worker
+ * name, so it is rewritten first.
  */
 export function buildRewriteSpecs(identity: Identity): RewriteSpec[] {
   const t = TEMPLATE_IDENTITY
-  const old = configSnippets(t.dbName, t.dbId, t.bucketName, t.workerName)
-  const neu = configSnippets(identity.dbName, identity.dbId, identity.bucketName, identity.workerName)
 
   return [
     {
-      file: 'cloudflare.config.ts',
-      rules: [
-        { label: 'D1 binding name + id', from: old.d1Block, to: neu.d1Block },
-        { label: 'R2 bucket name', from: old.r2Block, to: neu.r2Block },
-        { label: 'worker name', from: old.workerNameLine, to: neu.workerNameLine },
-      ],
-    },
-    {
-      file: 'scripts/cloudflare-env.mjs',
-      rules: [{ label: 'PRODUCTION_BASE_URL', from: baseLine(t.origin), to: baseLine(identity.origin) }],
-    },
-    {
-      file: 'scripts/build-cloudflare.mjs',
-      rules: [{ label: 'PRODUCTION_BASE_URL', from: baseLine(t.origin), to: baseLine(identity.origin) }],
-    },
-    {
-      file: 'scripts/deploy-check.mjs',
-      rules: [
-        { label: 'PRODUCTION_WORKER_NAME', from: `const PRODUCTION_WORKER_NAME = '${t.workerName}'`, to: `const PRODUCTION_WORKER_NAME = '${identity.workerName}'` },
-        { label: 'PRODUCTION_DATABASE_NAME', from: `const PRODUCTION_DATABASE_NAME = '${t.dbName}'`, to: `const PRODUCTION_DATABASE_NAME = '${identity.dbName}'` },
-        { label: 'PRODUCTION_DATABASE_ID', from: `const PRODUCTION_DATABASE_ID = '${t.dbId}'`, to: `const PRODUCTION_DATABASE_ID = '${identity.dbId}'` },
-      ],
-    },
-    {
-      file: 'package.json',
-      rules: [{ label: 'db:migrate D1 ids', from: t.dbId, to: identity.dbId }],
-    },
-    {
-      file: 'scripts/deploy-production.mjs',
-      rules: [{ label: 'secrets tmpdir prefix', from: `${t.workerName}-deploy-`, to: `${identity.workerName}-deploy-` }],
-    },
-    {
-      file: 'src/tests/cloudflare-build.test.ts',
-      rules: [{ label: 'origin fixtures', from: t.origin, to: identity.origin }],
-    },
-    {
       file: 'src/tests/cloudflare-env-sync.test.ts',
-      rules: [{ label: 'origin fixture', from: t.origin, to: identity.origin }],
+      rules: [{ label: 'D1 id fixture', from: t.dbId, to: identity.dbId }],
     },
     {
       file: 'src/tests/deploy-preflight.test.ts',
-      rules: [
-        { label: 'DB-name fixture contexts', from: `type: 'd1', name: '${t.dbName}'`, to: `type: 'd1', name: '${identity.dbName}'` },
-        { label: 'correct DB id fixtures', from: `id: '${t.dbId}'`, to: `id: '${identity.dbId}'` },
-        { label: 'worker name + test descriptions', from: t.workerName, to: identity.workerName },
-      ],
+      rules: [{ label: 'D1 id fixture', from: t.dbId, to: identity.dbId }],
     },
     {
       file: 'src/tests/analytics-host.test.tsx',

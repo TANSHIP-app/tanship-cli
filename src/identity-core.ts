@@ -1,6 +1,7 @@
 /**
- * Identity values shipped inside the template. The CLI rewrites all of them.
- * These MUST mirror the real template; E2E keeps them honest.
+ * Identity values the template still ships in checked-in files. Step 5 rewrites
+ * them; the residue scan looks for the worker name, the D1 id and the origin
+ * host. These MUST mirror the real template; E2E keeps them honest.
  */
 export const TEMPLATE_IDENTITY = {
   workerName: 'tanship-template-1',

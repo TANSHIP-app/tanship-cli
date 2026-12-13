@@ -104,6 +104,9 @@ hUwJ2fOL8ZSbkUitEpMJ7Q==>test-analytics-key
 - KV 不创建。
 
 ### Step 5 身份重写(全清单 = 必改项;**找到即改,找不到即报错**;改完**残留扫描**:模式精确到 `tanship-template-1`/origin URL/D1 id/worker 名,**不得用裸 `pang3fan`**(依赖包名 `@pang3fan-creator/analytics-kit` 不可误伤);命中即 fail)
+
+> **2026-12-13 模板重构后修订**:模板把 Cloudflare 资源身份搬进 `.env`(`scripts/cloudflare-resources.mjs`),`cloudflare.config.ts` 与部署脚本不再携带字面量。下表 1/2/3/4/5/7/13 行已失效;8/9 行只剩 D1 id;存活项为 6(改成 Step 6 写四个 `CLOUDFLARE_*`)、8、9、10、11、12,共 6 个文件。**以 `README.md` Contract points 的表为准。**
+
 | # | 位置 | 内容 | 备注 |
 |---|------|------|------|
 | 1 | `cloudflare.config.ts` | worker 名、DB 名+id、R2 桶名 | |
@@ -126,6 +129,7 @@ hUwJ2fOL8ZSbkUitEpMJ7Q==>test-analytics-key
 ### Step 6 生成 `.env` 并同步
 - `cp .env.example .env` 后写入:
   - `VITE_BASE_URL` = 新 origin;
+  - **模板 2026-12 起**:`CLOUDFLARE_WORKER_NAME` / `CLOUDFLARE_DATABASE_NAME` / `CLOUDFLARE_BUCKET_NAME` 必填(空值 = 资源校验失败,`cloudflare.config.ts` 解析出空名);`VITE_BRAND_NAME` 写成项目名,否则客户站点保留 `.env.example` 的 `TANSHIP Template` 品牌;
   - 自动生成 3 个独立 secret(`BETTER_AUTH_SECRET`/`NEWSLETTER_TOKEN_SECRET`/`CONTACT_FORM_SECRET`,crypto 随机 ≥32、互不相同);
   - 激活 provider:密钥(Step 1 粘贴)+ 该 provider 公开 ID;
   - 未激活 provider:**secret 与其公开 ID 一起占位随机值**(sync 的 REQUIRED 清单含三家全部公开名);安全依据:webhook/上行仅在 provider 激活时进入代码路径,占位永不进路径;

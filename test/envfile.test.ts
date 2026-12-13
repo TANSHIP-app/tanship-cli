@@ -92,9 +92,18 @@ describe('buildEnvUpdates — full .env mapping', () => {
     CONTACT_FORM_SECRET: 'c'.repeat(40),
   }
 
+  const identity = {
+    workerName: 'acme-app',
+    dbName: 'acme-db',
+    dbId: 'db-uuid',
+    bucketName: 'acme-assets',
+    origin: 'https://acme-app.sub.workers.dev',
+  }
+
   it('active provider: pasted key + public ids; others get placeholders', () => {
     const updates = buildEnvUpdates({
-      identity: { origin: 'https://acme-app.sub.workers.dev', dbId: 'db-uuid' },
+      identity,
+      brandName: 'Acme',
       provider: 'creem',
       providerInput: {
         CREEM_API_KEY: 'creem-live-key-123',
@@ -125,12 +134,19 @@ describe('buildEnvUpdates — full .env mapping', () => {
     expect(updates.VITE_CHATWOOT_WEBSITE_TOKEN).toMatch(/pending-/)
     expect(updates.CLOUDFLARE_ACCOUNT_ID).toBe('acc')
     expect(updates.CLOUDFLARE_DATABASE_ID).toBe('db-uuid')
+    // the template reads Worker/D1/R2 identity from .env; these four are what
+    // make the deployed resources belong to the customer, not to the template
+    expect(updates.CLOUDFLARE_WORKER_NAME).toBe('acme-app')
+    expect(updates.CLOUDFLARE_DATABASE_NAME).toBe('acme-db')
+    expect(updates.CLOUDFLARE_BUCKET_NAME).toBe('acme-assets')
+    expect(updates.VITE_BRAND_NAME).toBe('Acme')
     expect(updates.CONTACT_TO_EMAIL).toBe('support@acme.dev')
   })
 
   it('declined google: BOTH public id and secret empty (pairing rule); deploy-side secrets file still lists the name', () => {
     const updates = buildEnvUpdates({
-      identity: { origin: 'https://x.workers.dev', dbId: 'db' },
+      identity,
+      brandName: 'Acme',
       provider: 'stripe',
       providerInput: {
         STRIPE_SECRET_KEY: 'sk-123', STRIPE_WEBHOOK_SECRET: 'whsec-s',
@@ -171,7 +187,8 @@ describe('buildEnvUpdates — full .env mapping', () => {
     ]
     for (const scenario of scenarios) {
       const updates = buildEnvUpdates({
-        identity: { origin: 'https://x.workers.dev', dbId: 'db' },
+        identity,
+        brandName: 'Acme',
         provider: scenario.provider,
         providerInput: scenario.providerInput,
         resendApiKey: 're_1',

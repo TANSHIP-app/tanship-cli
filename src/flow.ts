@@ -266,7 +266,16 @@ async function runPipeline(ctx: PipelineCtx): Promise<void> {
     const cfEnvValues = ensureEnv()
     const envTemplate = readFileSync(join(projectDir, '.env.example'), 'utf8')
     const updates = buildEnvUpdates({
-      identity: { origin: state.createdResources.origin!, dbId: state.createdResources.d1Id! },
+      // the template reads its Worker/D1/R2 identity from `.env`, so these
+      // names are what makes the deployed resources the customer's own
+      identity: {
+        workerName: state.answers.workerName,
+        dbName: state.answers.dbName,
+        dbId: state.createdResources.d1Id!,
+        bucketName: state.answers.bucketName,
+        origin: state.createdResources.origin!,
+      },
+      brandName: state.answers.projectName,
       provider: state.answers.provider,
       providerInput: ctx.collected.providerInput,
       resendApiKey: ctx.collected.resendApiKey,

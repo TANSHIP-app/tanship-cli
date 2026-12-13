@@ -4,14 +4,14 @@
 
 ## Project in one paragraph
 
-The CLI turns a fresh private clone of `TANSHIP-app/tanship-template` into a deployed, privately-owned project in one guided run: Cloudflare D1/R2 → 13-file identity rewrite → `.env` → migrations → first production deploy → private GitHub repo. Node ≥22 + TypeScript (NodeNext, strict) + `@clack/prompts` (the only runtime dependency).
+The CLI turns a fresh private clone of `TANSHIP-app/tanship-template` into a deployed, privately-owned project in one guided run: Cloudflare D1/R2 → identity rewrite → `.env` (which carries the resource identity) → migrations → first production deploy → private GitHub repo. Node ≥22 + TypeScript (NodeNext, strict) + `@clack/prompts` (the only runtime dependency).
 
 ## Hard rules (red lines — enforced by tests and design, never weaken them)
 
 1. **Package surface**: `files: ["dist", "README.md"]`. NEVER add template content or any TANSHIP-owned secret to the npm package.
 2. **Secrets live only in `.env`**: `.tanship/state.json` carries progress and non-secret answers only — `assertNoSecrets` (`src/state.ts`) refuses keys matching KEY/SECRET/TOKEN/PASSWORD/CREDENTIAL shapes at any depth. Do not try to bypass it.
 3. **Two input paths, one validator**: the interactive questionnaire and the `--answers` replay MUST both validate through `src/names.ts` (the single source of truth). Local inline regexes were drift — the second review round caught and removed them.
-4. **Identity rewrite = exact-literal rules** (`src/identity.ts`, 13-file checklist; see README Contract points). A pattern missing from the cloned template is a hard error (“template contract changed?”). Only rules marked `optional` may be absent (e.g. the R2 bucket mention that the template README currently does not contain).
+4. **Identity rewrite = exact-literal rules** (`src/identity.ts`; see README Contract points). A pattern missing from the cloned template is a hard error (“template contract changed?”). Only rules marked `optional` may be absent (e.g. the R2 bucket mention that the template README currently does not contain). Since the 2026-12 template refactor the surface is 6 docs/test files — `cloudflare.config.ts` and the deploy scripts read resource identity from `.env` via `scripts/cloudflare-resources.mjs`, and Step 6 writes it there instead.
 5. **Residue scan** patterns are precise literals only: worker name, D1 id, `workers.dev` origin host. NEVER use bare `pang3fan` as a scan pattern — the dependency name `@pang3fan-creator/analytics-kit` would be mis-hit (explicit plan-level ban).
 6. **Every cf subprocess gets explicit `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN`** (`src/proc.ts` `cfEnv`) — native cf does not read `.env`.
 7. **Never trust bare exit codes from cf**: non-interactive destructive commands print `Aborted.` and exit 0 (trapped in the template's own AGENTS.md). Require output markers instead.
@@ -25,6 +25,7 @@ The CLI turns a fresh private clone of `TANSHIP-app/tanship-template` into a dep
 ## Evidenced external quirks (remember before touching scripts)
 
 - Template-side Google pairing gate: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` must be both set or both empty; a single-sided value is rejected by sync. The earlier “non-empty `disabled` placeholder” idea was overturned by template-side ② — declined Google means BOTH empty; the deploy-side secrets file is generated from the FULL secret-name list (the required name is never absent), and E2E round 1 proved the empty secret passes the server.
+- **Resource identity is `.env`-driven** (template refactor, 2026-12-08/09): `CLOUDFLARE_WORKER_NAME`, `CLOUDFLARE_DATABASE_NAME`, `CLOUDFLARE_BUCKET_NAME` and `CLOUDFLARE_DATABASE_ID` must all be non-empty or `cloudflare:sync-env` fails validation and `cloudflare.config.ts` resolves empty names into every cf command. `VITE_BRAND_NAME` defaults to `TANSHIP Template` in `.env.example`, so the CLI must overwrite it (it uses the project name) or customer sites keep the template brand in page titles, OG cards and e-mail subjects.
 - npm publish must target `https://registry.npmjs.org` (npmmirror is read-only and cannot publish). A first package may briefly show a `0.0.0-stage` audit stub; minutes later the real version lands and `latest` moves to it — harmless, not a squatting race.
 - Join paths with `node:path` (`isAbsolute` / `resolve`) — string stitching re-scopes Windows drive-letter paths (caught by the second review round).
 - clack's `defaultValue` is never re-validated: validation runs at keypress time and the default is applied at finalize — any new text question must also pass the final-grid re-check in `collectAnswers` (empty submit smuggling is closed from the values side).
